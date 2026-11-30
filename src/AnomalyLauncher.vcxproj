@@ -136,6 +136,7 @@
     <ClInclude Include="structs.h" />
     <ClInclude Include="Systeminfo.h" />
     <ClInclude Include="targetver.h" />
+    <ClInclude Include="themeconfig.h" />
     <ClInclude Include="ThreadWrapper.hpp" />
     <ClInclude Include="TrayMenu.h" />
     <ClInclude Include="UrlImporter.h" />
@@ -187,7 +188,7 @@
     <ClCompile Include="Menu_RLists.cpp" />
     <ClCompile Include="Menu_RModules.cpp" />
     <ClCompile Include="Menu_ROptimization.cpp" />
-    <ClCompile Include="Menu_RSborkaBE.cpp" />
+    <ClCompile Include="Menu_ROnlineRadio.cpp" />
     <ClCompile Include="Menu_RScanner.cpp" />
     <ClCompile Include="Menu_RUpdates.cpp" />
     <ClCompile Include="Menu_ThemeEditor.cpp" />
@@ -207,6 +208,8 @@
     <ClCompile Include="RenderConfigEditor.cpp" />
     <ClCompile Include="scanner.cpp" />
     <ClCompile Include="Systeminfo.cpp" />
+    <ClCompile Include="themeconfig.cpp" />
+    <ClCompile Include="Themes.cpp" />
     <ClCompile Include="ThreadWrapper.cpp" />
     <ClCompile Include="Tasks.cpp" />
     <ClCompile Include="TrayMenu.cpp" />

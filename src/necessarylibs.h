@@ -8,6 +8,7 @@
 #include "bass.h"
 #pragma comment(lib, "bass.lib")
 
+
 // ImGui
 #define IMGUI_DEFINE_MATH_OPERATORS
 #define IMGUI_DISABLE_DEMO_WINDOWS
@@ -37,6 +38,7 @@ void Log(const char* fmt, ...);
 #include "ini_parser.h"
 #include "listparser.hpp"
 #include "config.h"
+#include "themeconfig.h"
 #include "gui.h"
 #include "resource.h"
 #include "math_stuff.h"

@@ -1,15 +1,6 @@
 #pragma once
 
-
-//Тема	Эффект	Атмосфера
-//Default	Стандартный ImGui	Нейтрально
-//GrayRed	Серо - красная палитра	Техно
-//DarkAccent	Тёмная с ярким акцентом	Современно
-//RedBlack	Контрастный чёрно - красный	Агрессивно
-//Anomaly	Пульсирующие цвета	Живая, как аномалия
-//PDA	Монохром + сканирование	Сталкер, ретро
-//Cyber	Бегущие линии, неон	Киберпанк, сеть
-
+void InitializeThemeEditor();
 void ApplyCurrentTheme();
 void SetThemeWithAnimation(int themeId);
 
@@ -17,3 +8,15 @@ void RenderThemeAndFontMenu();
 extern float themeFade;
 extern bool isFading;
 extern int pendingTheme;
+
+// themes
+void ImGuiMenuTheme_GrayRed();
+void ImGuiMenuTheme_DarkAccent();
+void ImGuiMenuTheme_RedBlack();
+void ImGuiMenuTheme_Anomaly();
+void ImGuiMenuTheme_PDA();
+void ImGuiMenuTheme_Cyber();
+void ImGuiMenuTheme_Default();
+void ImGuiMenuTheme_Modern();
+void ImGuiMenuTheme_oldlauncher();
+void ImGuiMenuTheme_Custom();

@@ -9,6 +9,8 @@ enum TabId {
     CHANGELOG,
     SETTINGS,
     HELP,
+    RADIO,
+    THEMES,
     CONSOLE,
     CREDITS
 };
@@ -18,7 +20,7 @@ void Menu_render_general();
 void Menu_render_optimization();
 void Menu_render_debug();
 void Menu_render_helper();
-void Menu_render_sborka();
+void Menu_render_radio();
 void Menu_render_updates();
 void Menu_render_modules();
 void Menu_render_lists();

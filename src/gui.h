@@ -42,6 +42,7 @@ namespace gui
 
 
 	inline ImVec2 size = {};
+	inline ImVec2 pos = {};
 }
 
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(

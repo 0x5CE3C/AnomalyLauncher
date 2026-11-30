@@ -281,7 +281,9 @@ void gui::EndRender() noexcept
 	device->SetRenderState(D3DRS_ALPHABLENDENABLE, FALSE);
 	device->SetRenderState(D3DRS_SCISSORTESTENABLE, FALSE);
 
-	device->Clear(0, 0, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, D3DCOLOR_RGBA(0, 0, 0, 255), 1.0f, 0);
+	//device->Clear(0, 0, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, D3DCOLOR_RGBA(0, 0, 0, 255), 1.0f, 0);
+	device->Clear(0, 0, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, D3DCOLOR_ARGB(0, 0, 0, 0), 1.0f, 0);
+
 
 	if (device->BeginScene() >= 0)
 	{
@@ -634,23 +636,83 @@ void RenderParticles()
 }
 
 
+// Анимация затемнения (смены темы)
+// Вспомогательная функция для обновления анимации смены темы
+static void UpdateThemeFadeAnimation()
+{
+	if (!isFading && themeFade <= 0.0f)
+		return;
+
+	ImGuiIO& io = ImGui::GetIO();
+	static int fadePhase = 0;      // 0: затемнение, 1: пауза и смена, 2: осветление
+	static float holdTimer = 0.0f;
+
+	if (isFading && fadePhase == 0)
+	{
+		themeFade += io.DeltaTime * 4.0f;
+		if (themeFade >= 1.0f)
+		{
+			themeFade = 1.0f;
+			sn->set.theme_type = pendingTheme;
+			ApplyCurrentTheme();
+			fadePhase = 1;
+			holdTimer = 0.0f;
+		}
+	}
+	else if (fadePhase == 1)
+	{
+		holdTimer += io.DeltaTime;
+		if (holdTimer >= 0.08f)
+		{
+			fadePhase = 2;
+		}
+	}
+	else if (fadePhase == 2)
+	{
+		themeFade -= io.DeltaTime * 3.0f;
+		if (themeFade <= 0.0f)
+		{
+			themeFade = 0.0f;
+			isFading = false;
+			fadePhase = 0;
+		}
+	}
+
+	// Рисуем поверх главного окна без создания нового ImGui::Begin
+	if (themeFade > 0.0f)
+	{
+		ImDrawList* fgDraw = ImGui::GetForegroundDrawList();
+		if (fgDraw)
+		{
+			ImVec2 pMin = gui::pos;
+			ImVec2 pMax = ImVec2(gui::pos.x + gui::size.x, gui::pos.y + gui::size.y);
+
+			fgDraw->AddRectFilled(
+				pMin,
+				pMax,
+				ImGui::GetColorU32(ImVec4(0.0f, 0.0f, 0.0f, themeFade)),
+				ImGui::GetStyle().WindowRounding
+			);
+		}
+	}
+}
+
 void gui::Render() noexcept
 {
 	auto thw = ThreadWrapper::create();
-	//ImGui::SetNextWindowPos({ 0, 0 });
-	//ImGui::SetNextWindowSize({ gui::WINDOW_WIDTH, gui::WINDOW_HEIGHT });
 
-	// Применяем текущую тему (не меняется во время анимации)
-	//ApplyCurrentTheme();
-
-	ImGuiMenuTheme();
-	//ImGuiMenuTheme_GrayRed();
-	
+	// ВАЖНО: Убираем ImGuiMenuTheme() отсюда!
+	// Если тема ещё не была инициализирована при старте, можно сделать так:
+	static bool themeInitialized = false;
+	if (!themeInitialized)
+	{
+		InitializeThemeEditor(); // Загружает CustomTheme.ini и применяет активную тему
+		themeInitialized = true;
+	}
 
 	// +++ Трей: опрос событий + рендер popup +++
 	g_tray.RenderPopup();
 
-	// +++ Выход из трея +++
 	if (g_tray.ShouldQuit())
 	{
 		g_tray.Remove();
@@ -658,37 +720,33 @@ void gui::Render() noexcept
 		ExitProcess(0);
 	}
 
-	// +++ UI скрыт — пропускаем отрисовку основного окна +++
 	if (!g_tray.IsWindowVisible())
 		return;
 
+	static ImFuncs::TypewriterAnimator launcherAnimator(PROJECT_NAME, 2);
 
-	static ImFuncs::TypewriterAnimator launcherAnimator(PROJECT_NAME, 2); // 3 кадра на символ
+	ImGui::SetNextWindowSize({ gui::WINDOW_WIDTH, gui::WINDOW_HEIGHT });
 
 	ImGui::Begin(
 		PROJECT_NAME,
 		&isRunning,
-		ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize
+		ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoBackground
 	);
 
-
-	// +++ Запоминаем HWND viewport главного окна +++
 	{
 		ImGuiViewport* vp = ImGui::GetWindowViewport();
 		if (vp && vp->PlatformHandle)
+		{
 			g_tray.SetMainViewportHwnd((HWND)vp->PlatformHandle);
+		}
 	}
 
+
+	// 
 	RenderImage(gui::device);
 
-	// if(sn->particles.enabled)
-	// {
-	// 	thw->beginAsync(RenderParticles);
-	// 	thw->joinAll();	
-	// }
-	
-	
 	size = ImGui::GetWindowSize();
+	pos = ImGui::GetWindowPos();
 
 	int width = strlen(PROJECT_NAME) * 4;
 	ImGui::SameLine(ImGui::GetWindowWidth() / 2 - width);
@@ -697,73 +755,35 @@ void gui::Render() noexcept
 	launcherAnimator.update();
 	std::string launcher_name = launcherAnimator.getCurrent();
 
-	//Log("%s", launcher_name.c_str());
-	
 	thw->beginThreadex(ImGui::TextWithColors, 5, u8"%s", launcher_name.c_str());
 
-	ImGui::SameLine(ImGui::GetWindowWidth() - 30);
-	
+	float rightOffset = ImGui::CalcTextSize("--").x + ImGui::CalcTextSize("X").x
+		+ (ImGui::GetStyle().FramePadding.x * 4.0f)
+		+ ImGui::GetStyle().ItemSpacing.x
+		+ ImGui::GetStyle().WindowPadding.x + 2.0f;
+
+	ImGui::SameLine(ImGui::GetWindowWidth() - rightOffset);
+	//ImGui::SameLine(ImGui::GetWindowWidth() - 30);
+
 	if (ImGui::Button("--"))
 	{
-		//ShowWindow(GetActiveWindow(), SW_SHOWMINIMIZED);
-		// +++ ИЗМЕНИТЬ: сворачивать в трей вместо минимизации окна +++
 		g_tray.SetWindowVisible(false);
 	}
-	ImFuncs::FastDescr(u8"{FF0008}свернуть"); // R G B A
+	ImFuncs::FastDescr(u8"{FF0008}свернуть");
 	ImGui::SameLine();
 	if (ImGui::Button("X"))
-	{		
+	{
 		Log("[AnomalyLauncher]: Успешное закрытие.");
-		g_tray.Remove();   // +++ ДОБАВИТЬ +++
+		g_tray.Remove();
 		ExitProcess(0);
 	}
-	ImFuncs::FastDescr(u8"{FF0009}закрыть"); // R G B A                
+	ImFuncs::FastDescr(u8"{FF0009}закрыть");
 	ImGui::PopFont();
 
 	MyGui::renderImguiMenu();
 
 	ImGui::End();
 
-	// === Анимация смены темы ===
-	/*if (isFading) {
-		ImGuiIO& io = ImGui::GetIO();
-		float fadeSpeed = 3.0f;
-		themeFade += io.DeltaTime * fadeSpeed;
-		themeFade = min(themeFade, 1.0f);
-
-		if (themeFade >= 1.0f && sn->set.theme_type != pendingTheme) {
-			sn->set.theme_type = pendingTheme;
-			ApplyCurrentTheme();			
-		}
-	}
-
-	if (themeFade > 0.0f) {
-		ImGui::SetNextWindowSize(ImVec2(ImGui::GetIO().DisplaySize.x, ImGui::GetIO().DisplaySize.y));
-		ImGui::SetNextWindowPos(ImVec2(0, 0));
-		ImGui::Begin("##fade", nullptr,
-			ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
-			ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoInputs
-		);
-		ImDrawList* draw = ImGui::GetWindowDrawList();
-		draw->AddRectFilled(
-			ImVec2(0, 0),
-			ImVec2(ImGui::GetIO().DisplaySize.x, ImGui::GetIO().DisplaySize.y),
-			ImGui::GetColorU32(ImVec4(0, 0, 0, themeFade))
-		);
-		ImGui::End();
-	}
-
-	if (isFading && themeFade >= 1.0f) {
-		static float postDelay = 0.0f;
-		postDelay += ImGui::GetIO().DeltaTime;
-		if (postDelay > 0.1f) {
-			themeFade -= ImGui::GetIO().DeltaTime * 2.0f;
-			themeFade = max(themeFade, 0.0f);
-			if (themeFade == 0.0f) {
-				isFading = false;
-				postDelay = 0.0f;
-			}
-		}
-	}*/
-
+	// Обновляем и рисуем анимацию смены темы поверх всех окон
+	UpdateThemeFadeAnimation();
 }

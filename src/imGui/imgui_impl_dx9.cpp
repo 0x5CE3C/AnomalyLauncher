@@ -523,7 +523,7 @@ static void ImGui_ImplDX9_CreateWindow(ImGuiViewport* viewport)
     vd->d3dpp.SwapEffect = D3DSWAPEFFECT_DISCARD;
     vd->d3dpp.BackBufferWidth = (UINT)viewport->Size.x;
     vd->d3dpp.BackBufferHeight = (UINT)viewport->Size.y;
-    vd->d3dpp.BackBufferFormat = D3DFMT_UNKNOWN;
+    vd->d3dpp.BackBufferFormat = D3DFMT_A8R8G8B8;
     vd->d3dpp.hDeviceWindow = hwnd;
     vd->d3dpp.EnableAutoDepthStencil = FALSE;
     vd->d3dpp.AutoDepthStencilFormat = D3DFMT_D16;
@@ -567,8 +567,19 @@ static void ImGui_ImplDX9_RenderWindow(ImGuiViewport* viewport, void*)
 {
     ImGui_ImplDX9_Data* bd = ImGui_ImplDX9_GetBackendData();
     ImGui_ImplDX9_ViewportData* vd = (ImGui_ImplDX9_ViewportData*)viewport->RendererUserData;
-    ImVec4 clear_color = ImVec4(0.0f, 0.0f, 0.0f, 1.0f);
+    HWND hwnd = viewport->PlatformHandleRaw ? (HWND)viewport->PlatformHandleRaw : (HWND)viewport->PlatformHandle;
 
+    int w = (int)viewport->Size.x;
+    int h = (int)viewport->Size.y;
+    if (w <= 0 || h <= 0)
+        return;
+
+    // 1. Включаем WS_EX_LAYERED для попиксельной прозрачности окна на Windows 10/11
+    LONG exStyle = GetWindowLong(hwnd, GWL_EXSTYLE);
+    if (!(exStyle & WS_EX_LAYERED))
+        SetWindowLong(hwnd, GWL_EXSTYLE, exStyle | WS_EX_LAYERED);
+
+    // 2. Рендерим кадр ImGui в BackBuffer
     LPDIRECT3DSURFACE9 render_target = nullptr;
     LPDIRECT3DSURFACE9 last_render_target = nullptr;
     LPDIRECT3DSURFACE9 last_depth_stencil = nullptr;
@@ -578,15 +589,71 @@ static void ImGui_ImplDX9_RenderWindow(ImGuiViewport* viewport, void*)
     bd->pd3dDevice->SetRenderTarget(0, render_target);
     bd->pd3dDevice->SetDepthStencilSurface(nullptr);
 
-    if (!(viewport->Flags & ImGuiViewportFlags_NoRendererClear))
-    {
-        D3DCOLOR clear_col_dx = D3DCOLOR_RGBA((int)(clear_color.x*255.0f), (int)(clear_color.y*255.0f), (int)(clear_color.z*255.0f), (int)(clear_color.w*255.0f));
-        bd->pd3dDevice->Clear(0, nullptr, D3DCLEAR_TARGET, clear_col_dx, 1.0f, 0);
-    }
-
+    // Очищаем с нулевой альфой (0, 0, 0, 0)
+    bd->pd3dDevice->Clear(0, nullptr, D3DCLEAR_TARGET, D3DCOLOR_ARGB(0, 0, 0, 0), 1.0f, 0);
     ImGui_ImplDX9_RenderDrawData(viewport->DrawData);
 
-    // Restore render target
+    // 3. Копируем результат из видеопамяти в системную поверхность для UpdateLayeredWindow
+    LPDIRECT3DSURFACE9 sys_surface = nullptr;
+    if (SUCCEEDED(bd->pd3dDevice->CreateOffscreenPlainSurface(w, h, D3DFMT_A8R8G8B8, D3DPOOL_SYSTEMMEM, &sys_surface, nullptr)))
+    {
+        if (SUCCEEDED(bd->pd3dDevice->GetRenderTargetData(render_target, sys_surface)))
+        {
+            D3DLOCKED_RECT locked;
+            if (SUCCEEDED(sys_surface->LockRect(&locked, nullptr, D3DLOCK_READONLY)))
+            {
+                BITMAPINFO bmi = { 0 };
+                bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+                bmi.bmiHeader.biWidth = w;
+                bmi.bmiHeader.biHeight = -h; // Top-down DIB
+                bmi.bmiHeader.biPlanes = 1;
+                bmi.bmiHeader.biBitCount = 32;
+                bmi.bmiHeader.biCompression = BI_RGB;
+
+                void* dibBits = nullptr;
+                HDC screenDC = GetDC(nullptr);
+                HDC memDC = CreateCompatibleDC(screenDC);
+                HBITMAP hBmp = CreateDIBSection(screenDC, &bmi, DIB_RGB_COLORS, &dibBits, nullptr, 0);
+
+                if (hBmp && dibBits)
+                {
+                    HGDIOBJ oldBmp = SelectObject(memDC, hBmp);
+
+                    // Копируем пиксели с премультипликацией альфы (требование UpdateLayeredWindow)
+                    for (int y = 0; y < h; ++y)
+                    {
+                        const uint8_t* src = (const uint8_t*)locked.pBits + y * locked.Pitch;
+                        uint8_t* dst = (uint8_t*)dibBits + y * w * 4;
+                        for (int x = 0; x < w; ++x)
+                        {
+                            uint8_t a = src[x * 4 + 3];
+                            dst[x * 4 + 0] = (uint8_t)((src[x * 4 + 0] * a) / 255); // B
+                            dst[x * 4 + 1] = (uint8_t)((src[x * 4 + 1] * a) / 255); // G
+                            dst[x * 4 + 2] = (uint8_t)((src[x * 4 + 2] * a) / 255); // R
+                            dst[x * 4 + 3] = a;                                      // A
+                        }
+                    }
+
+                    POINT ptSrc = { 0, 0 };
+                    POINT ptDst = { (LONG)viewport->Pos.x, (LONG)viewport->Pos.y };
+                    SIZE wndSize = { w, h };
+                    BLENDFUNCTION blend = { AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
+
+                    UpdateLayeredWindow(hwnd, screenDC, &ptDst, &wndSize, memDC, &ptSrc, 0, &blend, ULW_ALPHA);
+
+                    SelectObject(memDC, oldBmp);
+                    DeleteObject(hBmp);
+                }
+
+                DeleteDC(memDC);
+                ReleaseDC(nullptr, screenDC);
+                sys_surface->UnlockRect();
+            }
+        }
+        sys_surface->Release();
+    }
+
+    // Восстанавливаем RenderTarget
     bd->pd3dDevice->SetRenderTarget(0, last_render_target);
     bd->pd3dDevice->SetDepthStencilSurface(last_depth_stencil);
     render_target->Release();
@@ -596,10 +663,7 @@ static void ImGui_ImplDX9_RenderWindow(ImGuiViewport* viewport, void*)
 
 static void ImGui_ImplDX9_SwapBuffers(ImGuiViewport* viewport, void*)
 {
-    ImGui_ImplDX9_ViewportData* vd = (ImGui_ImplDX9_ViewportData*)viewport->RendererUserData;
-    HRESULT hr = vd->SwapChain->Present(nullptr, nullptr, vd->d3dpp.hDeviceWindow, nullptr, 0);
-    // Let main application handle D3DERR_DEVICELOST by resetting the device.
-    IM_ASSERT(SUCCEEDED(hr) || hr == D3DERR_DEVICELOST);
+    IM_UNUSED(viewport);
 }
 
 static void ImGui_ImplDX9_InitMultiViewportSupport()

@@ -16,6 +16,7 @@ void Menu_render_settings()
 	max_text_width = ImMax(max_text_width, ImGui::CalcTextSize(u8"Выпадающее меню").x);
 	max_text_width = ImMax(max_text_width, ImGui::CalcTextSize(u8"Загрузка файлов").x);
 	max_text_width = ImMax(max_text_width, ImGui::CalcTextSize(u8"Консоль и переключатели").x);
+	max_text_width = ImMax(max_text_width, ImGui::CalcTextSize(u8"Онлайн Радио").x);
 
 	// 2. Считаем финальную координату X для начала слайдеров:
 	// Позиция = Отступ слева + Ширина самого Toggle (круглого элемента) + Ширина текста + Зазор
@@ -51,10 +52,14 @@ void Menu_render_settings()
 	ImGui::SameLine(slider_start_x);
 	pMenu->AddSlider(u8"menu_log_message_volume", sn->menu_log_message_volume, 1, 100, "%d");
 
+	ImGui::Toggle(u8"Онлайн Радио", &sn->my_radio.enabled, toggle_flags, anim_speed);
+	ImGui::SameLine(slider_start_x);
+	pMenu->AddSlider(u8"onlineradio", sn->radio_volume, 1, 100, "%d");
+
 
 	BeginGroup();
 	SeparatorText(u8"Обновление");	
-	ImGui::Toggle(u8"Обновлять лаунчер автоматически", &sn->auto_check_launcher_update.enabled, toggle_flags, anim_speed);
+	//ImGui::Toggle(u8"Обновлять лаунчер автоматически", &sn->auto_check_launcher_update.enabled, toggle_flags, anim_speed);
 	ImGui::Toggle(u8"Скачивать список файлов при запуске", &sn->auto_update_filelist.enabled, toggle_flags, anim_speed);
 	//ImGui::Toggle(u8"Скачивать список последних изменений при запуске", &sn->auto_update_changelist.enabled, toggle_flags, anim_speed);
 	EndGroup();

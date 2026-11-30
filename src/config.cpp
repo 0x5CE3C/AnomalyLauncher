@@ -29,7 +29,9 @@ int Save()
 		ini.GetSection("general")->SetValue("bno_occq_enabled", sn->no_occq.enabled);
 		ini.GetSection("general")->SetValue("bprefetch_sounds_enabled", sn->prefetch_sounds.enabled);
 		ini.GetSection("general")->SetValue("bskiplogo_enabled", sn->skiplogo.enabled);
-   
+
+
+		
 
 		//================= DEBUG MODES ======================
 	   ini.GetSection("debug")->SetValue("bdbg_enabled", sn->dbg.enabled);
@@ -82,16 +84,21 @@ int Save()
 
 	   ini.GetSection("settings")->SetValue("httpclient_limit_speed_type", sn->set.httpclient_limit_speed_type, "Тип скорости: 0 - Без лимита, 1 - 1 МБ/с, 2 - 2 МБ/с, 3 - 5 МБ/с, 4 - 10 МБ/с и т.д.");
 
-	    /*ini.GetSection("style")->SetValue("theme_type", sn->set.theme_type);
-	    ini.GetSection("style")->SetValue("font_size", sn->set.font_size);
+
+
+
+	  /*ini.GetSection("style")->SetValue("font_size", sn->set.font_size);
 	    ini.GetSection("style")->SetValue("custom_font", sn->set.custom_font);*/
 
 	   ini.GetSection("filelistgenerator")->SetValue("filter_only_extractor_enabled", sn->filter_only_extractor.enabled);
 	   ini.GetSection("filelistgenerator")->SetValue("filter_only_anomaly_enabled", sn->filter_only_anomaly.enabled);
-	   ini.GetSection("filelistgenerator")->SetValue
-	   ("filter_only_mo2_enabled", sn->filter_only_mo2.enabled);
-	   ini.GetSection("filelistgenerator")->SetValue
-	   ("filter_only_mp_enabled", sn->filter_only_mp.enabled);
+	   ini.GetSection("filelistgenerator")->SetValue("filter_only_mo2_enabled", sn->filter_only_mo2.enabled);
+	   ini.GetSection("filelistgenerator")->SetValue("filter_only_mp_enabled", sn->filter_only_mp.enabled);
+
+
+	   ini.GetSection("radio")->SetValue("bmy_radio_enabled", sn->my_radio.enabled);
+	   ini.GetSection("radio")->SetValue("iradio_volume", sn->radio_volume);
+	   ini.GetSection("radio")->SetValue("radio_station", sn->radio_station);
 
 
 		ini.Save(ini_filename);
@@ -180,8 +187,10 @@ int Load()
 
 		sn->set.httpclient_limit_speed_type = ini.GetSection("settings")->GetValue("httpclient_limit_speed_type", 7).AsInt();
 
-		/*sn->set.theme_type = ini.GetSection("style")->GetValue("theme_type", 0).AsInt();
-		sn->set.font_size = ini.GetSection("style")->GetValue("font_size", 17).AsInt();
+
+
+		
+		/*sn->set.font_size = ini.GetSection("style")->GetValue("font_size", 17).AsInt();
 		sn->set.custom_font = ini.GetSection("style")->GetValue("custom_font", true).AsBool();*/
 
 		sn->filter_only_extractor.enabled = ini.GetSection("filelistgenerator")->GetValue("filter_only_extractor_enabled", false).AsBool();
@@ -190,6 +199,11 @@ int Load()
 		  ("filter_only_mo2_enabled", false).AsBool();
 		sn->filter_only_mp.enabled = ini.GetSection("filelistgenerator")->GetValue
 		  ("filter_only_mp_enabled", false).AsBool();
+
+		sn->my_radio.enabled = ini.GetSection("radio")->GetValue("bmy_radio_enabled", false).AsBool();
+		sn->radio_volume = ini.GetSection("radio")->GetValue("iradio_volume", 30).AsInt();
+		sn->radio_station = ini.GetSection("radio")->GetValue("radio_station", 0).AsInt();
+
 
 		if (fsm->FileExist(ini_filename) == 0)
 		{

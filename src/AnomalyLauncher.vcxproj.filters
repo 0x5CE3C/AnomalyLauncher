@@ -106,7 +106,7 @@
     <ClCompile Include="Menu_ROptimization.cpp">
       <Filter>Menu</Filter>
     </ClCompile>
-    <ClCompile Include="Menu_RSborkaBE.cpp">
+    <ClCompile Include="Menu_ROnlineRadio.cpp">
       <Filter>Menu</Filter>
     </ClCompile>
     <ClCompile Include="Menu_RScanner.cpp">
@@ -166,9 +166,6 @@
     <ClCompile Include="Menu_RTasks.cpp">
       <Filter>Menu</Filter>
     </ClCompile>
-    <ClCompile Include="Menu_ThemeEditor.cpp">
-      <Filter>Menu</Filter>
-    </ClCompile>
     <ClCompile Include="L_ModPack_Helper.cpp">
       <Filter>Funcs</Filter>
     </ClCompile>
@@ -195,6 +192,15 @@
     </ClCompile>
     <ClCompile Include="TrayMenu.cpp">
       <Filter>TrayMenu</Filter>
+    </ClCompile>
+    <ClCompile Include="themeconfig.cpp">
+      <Filter>Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="Themes.cpp">
+      <Filter>ThemeEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="Menu_ThemeEditor.cpp">
+      <Filter>ThemeEditor</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -357,9 +363,6 @@
     <ClInclude Include="ThreadWrapper.hpp">
       <Filter>ThreadWrapper</Filter>
     </ClInclude>
-    <ClInclude Include="Menu_ThemeEditor.h">
-      <Filter>Menu</Filter>
-    </ClInclude>
     <ClInclude Include="L_ModPack_Helper.h">
       <Filter>Funcs</Filter>
     </ClInclude>
@@ -389,6 +392,12 @@
     </ClInclude>
     <ClInclude Include="TrayMenu.h">
       <Filter>TrayMenu</Filter>
+    </ClInclude>
+    <ClInclude Include="themeconfig.h">
+      <Filter>Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="Menu_ThemeEditor.h">
+      <Filter>ThemeEditor</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -481,6 +490,9 @@
     </Filter>
     <Filter Include="TrayMenu">
       <UniqueIdentifier>{28f12d6d-1053-428e-be86-21878c521a27}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThemeEditor">
+      <UniqueIdentifier>{d1a9177d-1e7e-408c-b64c-ab9e6e5ed5ad}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

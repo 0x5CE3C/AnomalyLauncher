@@ -93,12 +93,12 @@ void TrayMenu::RenderPopup() {
 
         // --- Содержимое меню ---
 
-        if (pMenu->AddStaticButton(m_windowVisible ? "Скрыть окно" : "Показать окно"))
+        /*if (pMenu->AddStaticButton(m_windowVisible ? "Скрыть окно" : "Показать окно"))
         {
             ToggleWindow();
         }
 
-        ImGui::Separator();
+        ImGui::Separator();*/
 
         if (pMenu->AddStaticButton("Выход"))
         {

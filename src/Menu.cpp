@@ -1,5 +1,6 @@
 #include "main.h"
 #include "ImFuncs.h"
+//#include "Menu_ThemeEditor.h"
 
 void UpdateSystemInfo()
 {
@@ -403,6 +404,8 @@ void MyGui::renderImguiMenu(bool* p_open)
 			DrawTab(u8"Помощь", TabId::HELP);
 			DrawTab(u8"Настройки", TabId::SETTINGS);
 			DrawTab(u8"Консоль", TabId::CONSOLE);
+			DrawTab(u8"Радио", TabId::RADIO);
+			DrawTab(u8"Темы", TabId::THEMES);
 			//DrawTab(u8"О программе", TabId::CREDITS);			
 
 			ImGui::EndTabBar();
@@ -471,6 +474,23 @@ void MyGui::renderImguiMenu(bool* p_open)
 					sn->con.Draw(u8"console");
 				//}
 			}
+			else if (sn->currentTab == TabId::RADIO)
+			{
+				if (BeginChild("Radio"))
+				{
+					Menu_render_radio();
+					EndChild();
+				}
+			}
+			else if (sn->currentTab == TabId::THEMES)
+			{
+				if (BeginChild("themes"))
+				{
+					RenderThemeAndFontMenu();
+					EndChild();
+				}
+			}
+
 			/*else if (sn->currentTab == TabId::CREDITS)
 			{
 				ImGuiChildFlags chflags = ImGuiChildFlags_None;

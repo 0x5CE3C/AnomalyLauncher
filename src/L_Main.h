@@ -43,7 +43,7 @@ struct stradio
 #define MAX_RADIO_STATIONS 69
 const struct stradio sradio[MAX_RADIO_STATIONS] =
 {
-	{0, "{FFFFFF}[Anomaly BE Radio]{00FFFF}", "https://stream.zeno.fm/ovdg4ddp09svv.mp3"},
+	{0, "{FFFFFF}[Anomaly Purge of Zone]{00FFFF}", "https://stream.zeno.fm/ovdg4ddp09svv.mp3"},
 	{1, "{FFFFFF}[Record Phonk]{00FFFF}", "https://radiorecord.hostingradio.ru/phonk96.aacp"},
 	{2, "{FFFFFF}[Record Main]{00FFFF}", "https://radiorecord.hostingradio.ru/rr_main96.aacp"},
 	{3, "{FFFFFF}[Record Tiesto]{00FFFF}", "https://radiorecord.hostingradio.ru/tiesto96.aacp" },
@@ -51,8 +51,8 @@ const struct stradio sradio[MAX_RADIO_STATIONS] =
 	{ 5, "{FFFFFF}[Record Innocence]{00FFFF}", "https://radiorecord.hostingradio.ru/ibiza96.aacp" },
 	{ 6, u8"{FFFFFF}[Record Гастарбайтер FM]{00FFFF}", "https://radiorecord.hostingradio.ru/gast96.aacp" },
 	{ 7, "{FFFFFF}[Record David Guetta]{00FFFF}", "https://radiorecord.hostingradio.ru/guetta96.aacp" },
-	{ 8, "{FFFFFF}[Record Disco/Funk]{00FFFF}", "https://radiorecord.hostingradio.ru/discofunk96.aacp" },
-	{ 9, "{FFFFFF}[Record Party 24/7]{00FFFF}", "https://radiorecord.hostingradio.ru/party96.aacp" },
+	{ 8, "{FFFFFF}[Record Disco\\Funk]{00FFFF}", "https://radiorecord.hostingradio.ru/discofunk96.aacp" },
+	{ 9, "{FFFFFF}[Record Party 24\\7]{00FFFF}", "https://radiorecord.hostingradio.ru/party96.aacp" },
 	{ 10, "{FFFFFF}[Record Trap]{00FFFF}", "https://radiorecord.hostingradio.ru/trap96.aacp" },
 	{ 11, "{FFFFFF}[Record Neurofunk]{00FFFF}", "https://radiorecord.hostingradio.ru/neurofunk96.aacp" },
 	{ 12, "{FFFFFF}[Record Hardstyle]{00FFFF}", "https://radiorecord.hostingradio.ru/teo96.aacp" },
@@ -90,7 +90,7 @@ const struct stradio sradio[MAX_RADIO_STATIONS] =
 	{ 44, "{FFFFFF}[Record Complextro]{00FFFF}", "https://radiorecord.hostingradio.ru/complextro96.aacp" },
 	{ 45, u8"{FFFFFF}[Record Симфония FM]{00FFFF}", "https://radiorecord.hostingradio.ru/symph96.aacp" },
 	{ 46, u8"{FFFFFF}[Record Нафталин FM]{00FFFF}", "https://radiorecord.hostingradio.ru/naft96.aacp" },
-	{ 47, "{FFFFFF}[Record Groove/Tribal]{00FFFF}", "https://radiorecord.hostingradio.ru/groovetribal96.aacp" },
+	{ 47, "{FFFFFF}[Record Groove\\Tribal]{00FFFF}", "https://radiorecord.hostingradio.ru/groovetribal96.aacp" },
 	{ 48, u8"{FFFFFF}[Record Веснушка FM]{00FFFF}", "https://radiorecord.hostingradio.ru/deti96.aacp" },
 	{ 49, u8"{FFFFFF}[Record Медляк FM]{00FFFF}", "https://radiorecord.hostingradio.ru/mdl96.aacp" },
 	{ 50, "{FFFFFF}[Record 2-step]{00FFFF}", "https://radiorecord.hostingradio.ru/2step96.aacp" },
