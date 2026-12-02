@@ -10,11 +10,16 @@ bool TrayMenu::Init(HWND hwnd, UINT iconId, UINT callbackMsg) {
     m_hwnd = hwnd;
 
     ZeroMemory(&m_nid, sizeof(m_nid));
-    m_nid.cbSize = sizeof(m_nid);          // Важно: для Windows Vista+ это должно быть NOTIFYICONDATA_V4_SIZE, если используешь флаги V4
+    m_nid.cbSize = sizeof(NOTIFYICONDATAW);
     m_nid.hWnd = m_hwnd;
     m_nid.uID = iconId;
+
+    // Очищаем старую запись, если иконка пересоздаётся после перезапуска explorer.exe
+    Shell_NotifyIconW(NIM_DELETE, &m_nid);
+
     m_nid.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
     m_nid.uCallbackMessage = callbackMsg;
+
     HMODULE hModule = GetModuleHandle(nullptr);
     HICON hIcon = LoadIcon(hModule, MAKEINTRESOURCE(IDI_ICON1));
     if (!hIcon) {
@@ -24,12 +29,7 @@ bool TrayMenu::Init(HWND hwnd, UINT iconId, UINT callbackMsg) {
 
     wcscpy_s(m_nid.szTip, ARRAYSIZE(m_nid.szTip), L"AnomalyLauncher Extended");
 
-    // ГЛАВНОЕ: только Shell_NotifyIcon (без A/W)
-    if (!Shell_NotifyIconW(NIM_ADD, &m_nid)) {
-        return false;
-    }
-
-    return true;
+    return Shell_NotifyIconW(NIM_ADD, &m_nid) == TRUE;
 }
 
 // ─── HandleTrayMessage ────────────────────────────────
@@ -119,7 +119,13 @@ void TrayMenu::RenderPopup() {
             m_popupHwnd = nullptr;
         }
 
-        HWND target = m_mainViewportHwnd ? m_mainViewportHwnd : m_hwnd;
+     /*   HWND target = m_mainViewportHwnd ? m_mainViewportHwnd : m_hwnd;
+        if (m_windowVisible && target) {
+            SetForegroundWindow(target);
+            SetFocus(target);
+        }*/
+
+        HWND target = (m_mainViewportHwnd && IsWindow(m_mainViewportHwnd)) ? m_mainViewportHwnd : m_hwnd;
         if (m_windowVisible && target) {
             SetForegroundWindow(target);
             SetFocus(target);

@@ -82,8 +82,15 @@ void MyGui::renderImguiMenu(bool* p_open)
 	auto thw = ThreadWrapper::create();
 
 
-	thw->beginThread(UpdateSystemInfo);			
-	thw->detachAll();
+	/*thw->beginThread(UpdateSystemInfo);			
+	thw->detachAll();*/
+
+	//update every 2 sec
+	static float lastSysUpdate = 0.0f;
+	if (ImGui::GetTime() - lastSysUpdate >= 2.0f) {
+		lastSysUpdate = ImGui::GetTime();
+		UpdateSystemInfo();
+	}
 
 
 	Menu_render_info();

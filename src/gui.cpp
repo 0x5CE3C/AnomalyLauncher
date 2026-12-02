@@ -4,6 +4,8 @@
 #include "Fonts/imgui_fonts.h"
 #include "TrayMenu.h"
 
+static UINT WM_TASKBARCREATED = 0;
+
 
 ImFont* pFont;
 
@@ -20,6 +22,13 @@ long __stdcall WindowProcess(
 	WPARAM wideParameter,
 	LPARAM longParameter)
 {
+	if (message == WM_TASKBARCREATED && WM_TASKBARCREATED != 0)
+	{
+		g_tray.Init(window, 1); // Пересоздаём иконку при перезапуске Проводника
+		return 0;
+	}
+
+
 	if (ImGui_ImplWin32_WndProcHandler(window, message, wideParameter, longParameter))
 		return true;
 
@@ -107,6 +116,8 @@ void gui::CreateHWindow(const char* windowName) noexcept
 	windowClass.lpszMenuName = NULL;
 	windowClass.lpszClassName = PROJECT_NAME;
 	windowClass.hIconSm = NULL;
+
+	WM_TASKBARCREATED = RegisterWindowMessageA("TaskbarCreated");
 
 	RegisterClassEx(&windowClass);
 
@@ -721,7 +732,11 @@ void gui::Render() noexcept
 	}
 
 	if (!g_tray.IsWindowVisible())
+	{
+		g_tray.SetMainViewportHwnd(nullptr);
+		Sleep(25); // Снижаем нагрузку на CPU и GPU до ~0%, пока лаунчер в трее
 		return;
+	}
 
 	static ImFuncs::TypewriterAnimator launcherAnimator(PROJECT_NAME, 2);
 
@@ -755,7 +770,9 @@ void gui::Render() noexcept
 	launcherAnimator.update();
 	std::string launcher_name = launcherAnimator.getCurrent();
 
-	thw->beginThreadex(ImGui::TextWithColors, 5, u8"%s", launcher_name.c_str());
+	//thw->beginThreadex(ImGui::TextWithColors, 5, u8"%s", launcher_name.c_str());
+
+	ImGui::TextWithColors(u8"%s", launcher_name.c_str());
 
 	float rightOffset = ImGui::CalcTextSize("--").x + ImGui::CalcTextSize("X").x
 		+ (ImGui::GetStyle().FramePadding.x * 4.0f)
