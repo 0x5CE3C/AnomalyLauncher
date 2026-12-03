@@ -59,6 +59,9 @@ public:
 	ImVec2 MenuItemMatchMenuWidth(void);
 	ImVec2 MenuItemMatchMenuWidth(float fWidthCustomSet);
 
+
+	bool AddCompactButton(const char* label, bool bPulseEffect = false);
+
 private:
 
 };

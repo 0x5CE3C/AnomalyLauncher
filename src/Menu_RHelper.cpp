@@ -1,4 +1,6 @@
 ﻿#include "main.h"
+#include "EmbeddedImages.h"
+
 using namespace ImGui;
 using namespace ImFuncs;
 
@@ -87,7 +89,7 @@ void RenderCurlErrorTreeSimple() {
 
 void Menu_render_helper() 
 {			
-
+	ImVec4 text_color = ImColor(250, 250, 0, 250);//RGBA
 
 	if (ImGui::TreeNode(u8"Инструкция по установке сборки Purge of Zone(для игроков)"))
 	{
@@ -96,7 +98,8 @@ void Menu_render_helper()
 {FFFFFF}\
 1) Заходи в {FFFF00}\"{AAFFFF}Дополнительные компоненты{FFFF00}\"{FFFFFF}(Находится в этой же вкладке). /Скачай и Установи по порядку все нужные компоненты//\
 2) Заходи в {FFFF00}\"{AAFFFF}Обновления -> Сборка{FFFF00}\" {FFFFFF}и нажимай {FFFF00}\"{AAFFFF}Доступно обновление -> Установить{FFFF00}\"{FFFFFF},/ Так же ты можешь Включить кнопку \"{AAFFFF}Обновить сборку{FFFFFF}\" и нажать только на неё 1 раз.//\
-{AAFFFF}После этого Anomaly, MO2 и Сборка установятся автоматически!/{FFFFFF}\
+{AAFFFF}После этого Anomaly, MO2 и Сборка установятся автоматически!//\
+{FFFFFF}!!! Если после установки в Mod Organizer 2 не отображается профиль сборки /{FFFF00}\"{AAFFFF}Purge of Zone{FFFF00}\"{FFFFFF} заходи в {FFFF00}\"{AAFFFF}Mod Organizer 2 фикс{FFFF00}\"{FFFFFF}(в этой же вкладке)/\
 {AAAAFF}===========================================");
 
 		ImGui::TreePop();
@@ -111,7 +114,9 @@ void Menu_render_helper()
 1) Положи конфиг файл AnomalyLauncher.ini в каталог AnomalyLauncher и перезапусти лаунчер.//\
 2) Заходи в {FFFF00}\"{AAFFFF}Дополнительные компоненты{FFFF00}\"{FFFFFF}(Находится в этой же вкладке).//Скачай и Установи по порядку все нужные компоненты//\
 3) Заходи в {FFFF00}\"{AAFFFF}Обновления -> Сборка{FFFF00}\" {FFFFFF}и нажимай {FFFF00}\"{AAFFFF}Доступно обновление -> Установить{FFFF00}\"/{FFFFFF} или ты можешь Включить кнопку \"{AAFFFF}Обновить сборку{FFFFFF}\" и нажать только на неё 1 раз.//\
-{AAFFFF}После этого Anomaly, MO2 и Сборка установятся автоматически!/{FFFFFF}\
+{AAFFFF}После этого Anomaly, MO2 и Сборка установятся автоматически!//\
+{FFFFFF}!!! Если после установки в Mod Organizer 2 не правильно отображается профиль сборки/\
+ заходи в {FFFF00}\"{AAFFFF}Mod Organizer 2 фикс{FFFF00}\"{FFFFFF}(в этой же вкладке)/\
 {AAAAFF}===========================================");
 
 		ImGui::TreePop();
@@ -280,9 +285,87 @@ TextWithColors(u8"//3)Так же загружаем его на хостинг 
 
 		ImGui::TreePop();
 		ImGui::Spacing();
-	}	
+	}		
 
-	ImVec4 text_color = ImColor(250,250,0, 250);//RGBA	
+	if (ImGui::TreeNode(u8"Mod Organizer 2 фикс"))
+	{
+		ImGuiWindowFlags flags = ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize;
+
+		ImGui::TextWithColors(u8"{AAFFBB}Используется когда Mod Organizer 2 уже устанавливался\
+ для другой игры или сборки, и после установки не отображается профиль сборки. \
+		Имя профиля по умолчанию \"Purge of Zone\"");
+
+		ImGui::Spacing();
+
+		ImGui::Text(u8"Шаг 1:");		
+		ImGui::SameLine();
+		if (pMenu->AddCompactButton(u8"Смотреть скриншот 1"))
+			ImGui::OpenPopup(u8"МО2_фикс1_Скрин1");
+
+		
+		if (ImGui::BeginPopupModal(u8"МО2_фикс1_Скрин1", NULL, flags))
+		{
+			if (pMenu->AddStaticButton(u8"Закрыть", 0.0f, false))
+			{
+				ImGui::CloseCurrentPopup();
+			}
+			RenderMo2HelpImage0(gui::device);
+			ImGui::EndPopup();
+		}
+
+		ImGui::Spacing();
+
+		ImGui::TextWrapped(u8"1. В разделе \"Модули\" нажмите кнопку \"Пропатчить ModOrganizer.ini\"");
+
+		ImGui::Spacing();
+		
+		ImGui::Text(u8"Шаг 2:"); ImGui::SameLine();
+		if (pMenu->AddCompactButton(u8"Смотреть скриншот 2"))
+			ImGui::OpenPopup(u8"МО2_фикс1_Скрин2");
+
+		ImGui::Spacing();
+		
+		ImGui::TextWrapped(u8"2. Запустите Mod Organizer 2.\
+ В Мод Менеджере в левом верхнем углу нажмите \"Файл\" и \"Управление экземплярами\"");
+
+		if (ImGui::BeginPopupModal(u8"МО2_фикс1_Скрин2", NULL, flags))
+		{
+			if (pMenu->AddStaticButton(u8"Закрыть", 0.0f, false))
+			{
+				ImGui::CloseCurrentPopup();
+			}
+			RenderMo2HelpImage1(gui::device);
+			ImGui::EndPopup();
+		}
+
+
+
+
+		ImGui::Text(u8"Шаг 3:"); ImGui::SameLine();
+		if (pMenu->AddCompactButton(u8"Смотреть скриншот 3"))
+			ImGui::OpenPopup(u8"МО2_фикс1_Скрин3");
+
+		ImGui::Spacing();
+
+		ImGui::TextWrapped(u8"3. В \"Менеджере экземпляров\" слева выберите \"Портативный\" и справа нажмите \"Переключить на этот экземпляр\"");
+		
+
+		if (ImGui::BeginPopupModal(u8"МО2_фикс1_Скрин3", NULL, flags))
+		{
+			if (pMenu->AddStaticButton(u8"Закрыть", 0.0f, false))
+			{
+				ImGui::CloseCurrentPopup();
+			}
+			RenderMo2HelpImage2(gui::device);
+			ImGui::EndPopup();
+		}
+
+
+		ImGui::TreePop();
+		ImGui::Spacing();
+	}		
+
+		
 
 	ImGui::PushStyleColor(ImGuiCol_Text, text_color);
 

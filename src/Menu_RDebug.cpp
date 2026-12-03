@@ -4,9 +4,11 @@ using namespace ImFuncs;
 
 void Menu_render_debug() 
 {
-	pMenu->AddButton(&sn->dbg.enabled, "Debug Mode");
+	pMenu->AddButton(&sn->dbg.enabled, "Debug Mode", gui::size.x / 2);
 	ImFuncs::FastDescr(u8"{FF0002}для обычного игрока это своеобразный повелитель зоны(чит-режим). Включается на кнопку F7 в самой игре.");
-	ImGui::Separator();
+	ImGui::SameLine();
+	ImGui::SeparatorEx(ImGuiSeparatorFlags_Vertical, 3.0f);
+	ImGui::SameLine();
 	pMenu->AddButton(&sn->devdbg.enabled, "Developer Debug Mode");
 	ImFuncs::FastDescr(u8"{FFFFFF}Поскольку обычные игроки стали использовать параметр -dbg, разработчики отделили дополнительные инструменты разработчика добавив параметр -dbgdev. По сути это тот же -dbg, но с расширенными функциями.\n{AAFFBB}Если ты обычный игрок и любишь играть нечестно - используй {AAFFFF}Debug Mode{AAFFBB}!!!");
 	//pMenu->AddButton(&sn->debug_ge.enabled, "Debug GE");			
@@ -26,6 +28,7 @@ void Menu_render_debug()
 
 	if (pMenu->AddStaticButton(u8"Поиск сторонних модов", gui::size.x / 2))
 	{
+		sn->currentTab = TabId::CONSOLE;
 		auto thw = ThreadWrapper::create();
 		thw->beginAsync(Debug_ListExternalModsV2);
 		//thw->detachAll();
@@ -219,6 +222,19 @@ void Menu_render_debug()
 				}
 			}
 		
+			ImGui::Separator();
+			if (pMenu->AddStaticButton(u8"Очистить каталог с игрой от zip-файлов")) {
+				sn->currentTab = TabId::CONSOLE;
+				try {
+					auto thw = ThreadWrapper::create();
+					thw->beginAsync(clearzip);
+					thw->detachAll();
+				}
+				catch (const std::exception& e) {
+					sn->con.AddLog("Error: %s", e.what());
+				}
+			}
+
 	}
 
 	

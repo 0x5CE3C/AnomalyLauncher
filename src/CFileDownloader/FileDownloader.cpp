@@ -193,14 +193,34 @@ void    ProgressBarInfo(const char* info, ...)IM_FMTARGS(2)
 string link, fname;
 string sfname;
 
+// Для прямых публичных статических ссылок
 string GetFileNamebyServer(string input_url)
+{
+    string filename = input_url;
+    size_t lastSlash = filename.find_last_of("/");
+    if (lastSlash != std::string::npos) {
+        filename = filename.substr(lastSlash + 1);
+    }
+
+    // Безопасно отрезаем GET-параметры, только если они есть
+    size_t qPos = filename.find_first_of('?');
+    if (qPos != std::string::npos) {
+        filename.erase(qPos);
+    }
+
+    return filename;
+}
+
+
+// оставлено для приватных ссылок
+/*string GetFileNamebyServer(string input_url)
 {
     string filename = input_url;
     filename = filename.substr(filename.find_last_of("/") + 1);
     filename = filename.erase(filename.find_first_of('?'));
 
     return filename;
-}
+}*/
 
 /*// Глобальный или член класса флаг результата последней загрузки
 std::atomic<bool> isDownloadWorkerDone{ false };
@@ -239,7 +259,7 @@ void StartDownloading()
         //Log("[Yandex]Ссылка: %s", url.c_str());
         //Log("[Yandex]Имя файла: %s", fname.c_str());        
     }
-    else if (url.find("https://s3.firstvds.ru") == 0) {
+    else if (url.find("https://firsts3.ru") == 0) {
         if (sfname.empty())
         {
             fname = GetFileNamebyServer(url); // Получаем имя файла от сервера
@@ -259,7 +279,7 @@ void StartDownloading()
         //Log("[Server]Ссылка: %s", url.c_str());
         //Log("[Server]Имя файла: %s", fname.c_str());        
     }
-    else if (url.find("https://disk.yandex.ru") != 0 && url.find("https://s3.firstvds.ru") != 0)
+    else if (url.find("https://disk.yandex.ru") != 0 && url.find("https://firsts3.ru") != 0)
     {
         fname = sfname;
         if (fname.empty()) {

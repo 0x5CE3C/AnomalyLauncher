@@ -1,9 +1,11 @@
 #include "main.h"
 #include "themeconfig.h"
 #include <d3dx9tex.h>
+#include "EmbeddedImages.h"
 #include "bender_image.h"
 
-IDirect3DTexture9* LoadTextureFromMemory(IDirect3DDevice9* device, const unsigned char* image_data, size_t image_size)
+//Old version
+/*IDirect3DTexture9* LoadTextureFromMemory(IDirect3DDevice9* device, const unsigned char* image_data, size_t image_size)
 {
     IDirect3DTexture9* texture = nullptr;
     D3DXIMAGE_INFO info;
@@ -18,7 +20,7 @@ IDirect3DTexture9* LoadTextureFromMemory(IDirect3DDevice9* device, const unsigne
 
     if (FAILED(hr)) { return nullptr; }
     return texture;
-}
+}*/
 
 static IDirect3DTexture9* LoadTextureFromFileUtf8(IDirect3DDevice9* device, const std::string& utf8Path)
 {
@@ -55,7 +57,7 @@ static IDirect3DTexture9* LoadTextureFromFileUtf8(IDirect3DDevice9* device, cons
 
 static bool background_initialize = true;
 
-static bool GetTextureSizeD3D9(IDirect3DTexture9* tex, float& outWidth, float& outHeight)
+bool GetTextureSizeD3D9(IDirect3DTexture9* tex, float& outWidth, float& outHeight)
 {
     if (!tex) return false;
     D3DSURFACE_DESC desc;

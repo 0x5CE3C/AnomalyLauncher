@@ -34,7 +34,7 @@
     <LinkIncremental>false</LinkIncremental>
     <LibraryPath>D:\VSProjects\Projects_latest\[2new_anomaly_launcher\new_ver\src\DirectX;D:\VSProjects\Projects_latest\[2new_anomaly_launcher\new_ver\src\lib\curl\builds\libcurl-vc-x86-release-static-ipv6-sspi-schannel\lib;$(LibraryPath);$(DXSDK_DIR)\Lib\x86;D:\[VSProjects\[2new_anomaly_launcher\new_ver\src\lib\curl\builds\libcurl-vc-x86-release-static-ipv6-sspi-schannel\lib</LibraryPath>
     <IncludePath>$(IncludePath);$(DXSDK_DIR)\Include;D:\[VSProjects\[2new_anomaly_launcher\new_ver\src\include\curl</IncludePath>
-    <OutDir>E:\AnomalyPZ</OutDir>
+    <OutDir>E:\5365</OutDir>
     <ExternalIncludePath>D:\VSProjects\Projects_latest\[2new_anomaly_launcher\new_ver\src\lib\curl\builds\libcurl-vc-x86-release-static-ipv6-sspi-schannel\include;$(ExternalIncludePath)</ExternalIncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -85,6 +85,7 @@
     <ClInclude Include="config.h" />
     <ClInclude Include="ConfigManager.h" />
     <ClInclude Include="CTaskManager.h" />
+    <ClInclude Include="EmbeddedImages.h" />
     <ClInclude Include="FileListGenerator.h" />
     <ClInclude Include="ini_parser.h" />
     <ClInclude Include="LauncherConfig.h" />
@@ -122,6 +123,9 @@
     <ClInclude Include="Menu.h" />
     <ClInclude Include="Menu_ThemeEditor.h" />
     <ClInclude Include="misc_funcs.h" />
+    <ClInclude Include="MO2_helper_image_1.h" />
+    <ClInclude Include="MO2_helper_image_0.h" />
+    <ClInclude Include="MO2_helper_image_2.h" />
     <ClInclude Include="necessarylibs.h" />
     <ClInclude Include="Network\HttpClient.h" />
     <ClInclude Include="Network\HTTPWebPageScraper.h" />
@@ -155,6 +159,7 @@
     <ClCompile Include="createuserltx.cpp" />
     <ClCompile Include="CTaskManager.cpp" />
     <ClCompile Include="D3DImageImGui.cpp" />
+    <ClCompile Include="EmbeddedImages.cpp" />
     <ClCompile Include="FileListGenerator.cpp" />
     <ClCompile Include="FileSystemManager.cpp" />
     <ClCompile Include="gui.cpp" />

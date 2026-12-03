@@ -13,6 +13,7 @@ void registerAllCommands()
 	sn->con.AddCommand("diag", "[Отладка]Диагностика проблем лаунчера", cmd_diag);
 	sn->con.AddCommand("getbasedir", "[Отладка]Получить рабочий каталог", cmd_getbasedir);	
 	sn->con.AddCommand("clearparts", "[Отладка]Поиск и очистка висячих .part файлов", cmd_clearparts);
+	sn->con.AddCommand("clearzip", "[Отладка]Поиск и очистка .zip файлов", cmd_clearzip);
 	
 };
 

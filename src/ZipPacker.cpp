@@ -248,7 +248,7 @@ void PackMo2ModsTaskHandler(float* outProgress) {
     g_isRunningMo2Mods.store(false, std::memory_order_relaxed);
     if (outProgress) *outProgress = 0.0f;
 
-    sn->con.AddLog("{AAFFBB}Запуск архивации MO2/mods (папки первого уровня, имена по filelist-логике)...");
+    sn->con.AddLog("{AAFFBB}Запуск архивации Модов (папки первого уровня, имена по filelist-логике)...");
     g_isRunningMo2Mods.store(true, std::memory_order_relaxed);
 
     const auto& paths = LauncherConfig::getInstance().getPaths();
@@ -260,7 +260,7 @@ void PackMo2ModsTaskHandler(float* outProgress) {
         rootPath.pop_back();
 
     if (!PathFileExistsA(rootPath.c_str())) {
-        sn->con.AddLog("[ERROR] Папка MO2/mods не найдена: %s", rootPath.c_str());
+        sn->con.AddLog("[ERROR] Папка MO2\mods не найдена: %s", rootPath.c_str());
         g_isRunningMo2Mods.store(false, std::memory_order_relaxed);
         if (outProgress) *outProgress = -1.0f;
         return;
@@ -322,7 +322,7 @@ void PackMo2ModsTaskHandler(float* outProgress) {
     }
 
     if (totalItems == 0) {
-        sn->con.AddLog("{00BB00}Архивация MO2/mods завершена (нет папок для обработки).");
+        sn->con.AddLog("{00BB00}Архивация Модов завершена (нет папок для обработки).");
         g_isRunningMo2Mods.store(false, std::memory_order_relaxed);
         if (outProgress) *outProgress = 100.0f;
         return;
@@ -332,7 +332,7 @@ void PackMo2ModsTaskHandler(float* outProgress) {
     try {
         for (const auto& entry : fs::directory_iterator(rootPath)) {
             if (g_stopMo2ModsPack.load(std::memory_order_relaxed)) {
-                sn->con.AddLog("{AAFFBB}MO2 Mods pack остановлен пользователем.");
+                sn->con.AddLog("{AAFFBB}Архивация Модов остановлена пользователем.");
                 g_isRunningMo2Mods.store(false, std::memory_order_relaxed);
                 if (outProgress) *outProgress = -1.0f;
                 return;
@@ -387,7 +387,7 @@ void PackMo2ModsTaskHandler(float* outProgress) {
 
             if (g_stopMo2ModsPack.load(std::memory_order_relaxed)) {
                 fsm->FileDelete(outPath.c_str());
-                sn->con.AddLog("{AAFFBB}MO2 Mods pack остановлен во время архивации.");
+                sn->con.AddLog("{AAFFBB}Архивация Модов остановлена во время архивации.");
                 g_isRunningMo2Mods.store(false, std::memory_order_relaxed);
                 if (outProgress) *outProgress = -1.0f;
                 return;

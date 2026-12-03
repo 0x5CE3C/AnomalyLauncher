@@ -95,7 +95,7 @@ bool CBlackLightMenu::AddStaticButton(const char* szBtnName, float fWidthDecreas
 		ImVec4 border_color = fsm->ColorOpacityPulse(accent_border, 0.050f, 1.000f, 0.10f, 60);
 		ImVec4 button_color = fsm->ColorOpacityPulse(accent_button, 0.050f, 1.000f, 0.10f, 20);
 
-		// Применяем пульсирующие стили
+		// Применяем пульсирующие стили 
 		ImGui::PushStyleColor(ImGuiCol_Border, border_color);
 		ImGui::PushStyleColor(ImGuiCol_Button, button_color);
 	}
@@ -267,6 +267,40 @@ void CBlackLightMenu::AddHudItem2(bool* bEnabled, const char* szItemName, bool b
 	if (bItemDescription)
 		pMenu->AddItemFastDescription(szDescription == nullptr ? "Click to toggle\nOn/Off" : szDescription);
 }
+
+bool CBlackLightMenu::AddCompactButton(const char* label, bool bPulseEffect)
+	{
+	if (bPulseEffect) {
+		// Цвета для пульсации
+		ImVec4 accent_border = ImVec4(0.667f, 0.800f, 0.500f, 1.000f); // #AAFFFF
+		ImVec4 accent_button = ImVec4(0.400f, 0.800f, 0.500f, 1.000f);
+
+		// Получаем пульсирующие цвета
+		ImVec4 border_color = fsm->ColorOpacityPulse(accent_border, 0.050f, 0.600f, 0.10f, 40);
+		ImVec4 button_color = fsm->ColorOpacityPulse(accent_button, 0.050f, 0.600f, 0.10f, 60);
+
+		// Применяем пульсирующие стили 
+		ImGui::PushStyleColor(ImGuiCol_Border, border_color);
+		ImGui::PushStyleColor(ImGuiCol_Button, button_color);
+	}
+	else {
+		// Стандартные стили (как было)
+		ImGui::PushStyleColor(ImGuiCol_Border, ImVec4(0.000f, 0.766f, 0.091f, 0.000f));
+		ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.000f, 0.000f, 0.000f, 0.600f));
+	}
+
+
+		ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.000f, 0.350f, 0.750f, 0.750f));
+		ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(1.000f, 0.139f, 0.139f, 0.493f));
+		ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, 0.8f);
+		ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, 0.0f);
+
+		bool clicked = ImGui::Button(label);
+
+		ImGui::PopStyleVar(2);
+		ImGui::PopStyleColor(4);
+		return clicked;
+};
 
 //buttons
 ImVec2 CBlackLightMenu::MenuItemMatchMenuWidth(void)

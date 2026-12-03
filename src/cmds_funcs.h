@@ -15,7 +15,11 @@ void cmd_getexenameext(const char* args);
 void cmd_diag(const char* args);
 void cmd_getbasedir(const char* args);
 void cmd_clearparts(const char* args);
+void cmd_clearzip(const char* args);
 
 // Запуск диагностики
 void runDiagnosticTool();
+
+
+void clearzip();
 

@@ -586,3 +586,104 @@ void cmd_clearparts(const char* args)
         sn->con.AddLog("Error: %s", e.what());
     }
 }
+
+
+
+void clearzip()
+{
+    // === Внешняя функция логирования в файл ===
+    extern void Log(const char* format, ...);
+
+    // === Простое логирование: и в файл, и в консоль ===
+    auto logBoth = [&](const char* fmt, ...) {
+        // Буфер для строки
+        char buf[2048];
+
+        // Собираем строку один раз
+        va_list args;
+        va_start(args, fmt);
+        vsnprintf(buf, sizeof(buf), fmt, args);
+        va_end(args);
+
+        // 1. Пишем в файл (как есть)
+        Log("%s", buf);
+
+        // 2. Пишем в ImGui-консоль (как есть)
+        sn->con.AddLog("%s", buf);
+        };    
+
+    int staleNearlauncherFiles = []() -> int {
+
+        //CleanupPartFiles(GetBaseDir());
+
+        // Сначала пробуем явно указать путь к AnomalyLauncher (можно вынести в конфиг)
+        fs::path baseDir = GetBaseDir();
+
+        // Вариант 1: если мы уже в папке AnomalyLauncher — оставляем baseDir как есть
+        // Вариант 2: если нужно искать подпапку AnomalyLauncher внутри текущей директории
+       /* fs::path candidate = baseDir / "AnomalyLauncher";
+        if (fs::exists(candidate) && fs::is_directory(candidate)) {
+            baseDir = candidate;
+        }*/
+
+        if (!fs::exists(baseDir) || !fs::is_directory(baseDir)) {
+            return -1; // каталог не найден
+        }
+
+        int countlauncher = 0;
+        try {
+            for (const auto& entry : fs::recursive_directory_iterator(baseDir)) {
+                if (!entry.is_regular_file()) continue;
+
+                auto ext = entry.path().extension().string();
+                if (ext == ".zip") {
+                    // ВАЖНО: удаляем по полному пути, а не только по имени файла
+                    std::error_code ec;
+                    fs::remove(entry.path(), ec);
+                    if (!ec) {
+                        ++countlauncher;
+                        sn->con.AddLog("[%d] Удалён файл > %s", ++countlauncher, entry.path().filename().string().c_str());
+                    }
+                    else {
+                        // Тут можно добавить логирование (ZLOG и т.п.)
+                        Log("Не удалось удалить: %s, причина: %s", entry.path(), ec.message());
+                    }
+                }
+            }
+        }
+        catch (const fs::filesystem_error& e) {
+            Log("Ошибка при сканировании каталога: %s", e.what());
+            return -1;
+        }
+        catch (...) {
+            return -1;
+        }
+
+        return countlauncher;
+        }();
+
+
+    if (staleNearlauncherFiles > 0)
+    {
+        logBoth(" Обнаружены *.zip файлы. Очищено автоматически!");
+    }
+
+    if (staleNearlauncherFiles == 0)
+    {
+        logBoth(" *.zip файлы не обнаружены. Очистка отменена!");
+    }
+
+    logBoth(" == Очистка *.zip файлов завершена! ==");
+}
+
+void cmd_clearzip(const char* args)
+{
+    try {
+        auto thw = ThreadWrapper::create();
+        thw->beginAsync(clearzip);
+        thw->detachAll();
+    }
+    catch (const std::exception& e) {
+        sn->con.AddLog("Error: %s", e.what());
+    }
+}

@@ -202,6 +202,9 @@
     <ClCompile Include="Menu_ThemeEditor.cpp">
       <Filter>ThemeEditor</Filter>
     </ClCompile>
+    <ClCompile Include="EmbeddedImages.cpp">
+      <Filter>Helper_Textures</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="targetver.h">
@@ -399,6 +402,18 @@
     <ClInclude Include="Menu_ThemeEditor.h">
       <Filter>ThemeEditor</Filter>
     </ClInclude>
+    <ClInclude Include="EmbeddedImages.h">
+      <Filter>Helper_Textures</Filter>
+    </ClInclude>
+    <ClInclude Include="MO2_helper_image_1.h">
+      <Filter>Helper_Textures\textures</Filter>
+    </ClInclude>
+    <ClInclude Include="MO2_helper_image_0.h">
+      <Filter>Helper_Textures\textures</Filter>
+    </ClInclude>
+    <ClInclude Include="MO2_helper_image_2.h">
+      <Filter>Helper_Textures\textures</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">
@@ -412,9 +427,6 @@
     </Filter>
     <Filter Include="Engine\imgui">
       <UniqueIdentifier>{d06a7ed0-8e66-409e-b3cb-96acb087c7fe}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\background">
-      <UniqueIdentifier>{d0197d90-8042-449d-a843-224b20002cdd}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Network">
       <UniqueIdentifier>{b6aab8d1-4308-48ef-b10b-f4a573c33ced}</UniqueIdentifier>
@@ -493,6 +505,15 @@
     </Filter>
     <Filter Include="ThemeEditor">
       <UniqueIdentifier>{d1a9177d-1e7e-408c-b64c-ab9e6e5ed5ad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\background">
+      <UniqueIdentifier>{d0197d90-8042-449d-a843-224b20002cdd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Helper_Textures">
+      <UniqueIdentifier>{8a981cc5-f282-41d2-a92d-19454725deb9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Helper_Textures\textures">
+      <UniqueIdentifier>{955d028f-80d5-4ee0-9b95-469b3456fde0}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
