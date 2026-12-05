@@ -35,3 +35,6 @@ enum PROJECTMODES
 	PM_Anomaly_PZ,
 	PM_Anomaly_MP,
 };
+
+void RestoreExtractor();
+void RestoreAudioFiles();

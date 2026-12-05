@@ -19,22 +19,28 @@ enum class RadioState {
 void CALLBACK StatusProc(const void* buffer, DWORD length, void* user)
 {
     if (buffer && !length)
-        sn->con.AddLog("[Радио Контроллер]: загрузка тегов...");
+        sn->con.AddLog("[Радиоконтроллер]: загрузка тегов...");
 }
 
 void radio_control(void)
 {
+    if (!g_bBassAvailable) {
+        return;
+    }
+
+
     static RadioState state = RadioState::STOPPED;
-    static bool bass_initialized = false;
+    //static bool bass_initialized = false;
     static DWORD reconnect_timer = 0;
     static int current_station = -1;
 
     // Объекты для асинхронного подключения
     static std::future<HSTREAM> connect_future;
     static int target_station = -1;
+   
 
     // 1. Инициализируем BASS строго один раз
-    if (!bass_initialized) {
+/*    if (!bass_initialized) {
         // частота звука = частоте звуков сталкера [44100]
         if (BASS_Init(-1, 44100, 0, 0, NULL) || BASS_ErrorGetCode() == BASS_ERROR_ALREADY) {
             bass_initialized = true;
@@ -42,7 +48,7 @@ void radio_control(void)
         else {
             return;
         }
-    }
+    }*/
 
     // 2. Если пользователь выключил радио в меню
     if (!sn->my_radio.enabled) {
@@ -59,7 +65,7 @@ void radio_control(void)
             track_buffer.clear();
             current_track = nullptr;
             state = RadioState::STOPPED;
-            sn->con.AddLog("[Радио Контроллер]: радио остановлено.");
+            sn->con.AddLog("[Радиоконтроллер]: радио остановлено.");
         }
         return;
     }
@@ -116,7 +122,7 @@ void radio_control(void)
                 });
 
             state = RadioState::CONNECTING;
-            sn->con.AddLog("[Радио Контроллер]: подключение в параллельном потоке...");
+            sn->con.AddLog("[Радиоконтроллер]: подключение в параллельном потоке...");
         }
         break;
 
@@ -136,13 +142,13 @@ void radio_control(void)
             if (stream && BASS_ChannelPlay(stream, FALSE)) {
                 my_radio = stream;
                 state = RadioState::PLAYING;
-                sn->con.AddLog("[Радио Контроллер]: радио подключено и играет");
+                sn->con.AddLog("[Радиоконтроллер]: радио подключено и играет");
             }
             else {
                 if (stream) BASS_StreamFree(stream);
                 reconnect_timer = GetTickCount(); // Запускаем таймер на 3 сек до следующей попытки
                 state = RadioState::RECONNECTING;
-                sn->con.AddLog("[Радио Контроллер]: не удалось подключиться. Повтор через 3с...");
+                sn->con.AddLog("[Радиоконтроллер]: не удалось подключиться. Повтор через 3с...");
             }
         }
         break;
@@ -152,7 +158,7 @@ void radio_control(void)
         DWORD active = BASS_ChannelIsActive(my_radio);
 
         if (active == BASS_ACTIVE_STOPPED) {
-            sn->con.AddLog("[Радио Контроллер]: связь потеряна. Переподключение...");
+            sn->con.AddLog("[Радиоконтроллер]: связь потеряна. Переподключение...");
             BASS_StreamFree(my_radio);
             my_radio = 0;
             track_buffer.clear();

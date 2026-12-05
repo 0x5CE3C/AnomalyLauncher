@@ -35,3 +35,9 @@ void CheckDirectPlayStatus();
 
 extern bool directPlayEnabled;
 extern bool directPlayChecked;
+
+void InitAudioSystem();
+bool CheckBassDllExist();
+
+
+extern bool g_bBassAvailable;

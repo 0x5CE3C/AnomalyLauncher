@@ -1,4 +1,5 @@
 #include "main.h"
+#include "console.h"
 
 #include <fcntl.h>
 #include <io.h>
@@ -21,75 +22,69 @@ Console::~Console()
 
 void Console::ClearLog()
 {
+	std::lock_guard<std::mutex> lock(logMutex);
 	for (int i = 0; i < Items.Size; i++)
 		free(Items[i]);
 	Items.clear();
 }
+
 HCHANNEL menu_log_message;
-static HSAMPLE menu_log_sample;
+static HSAMPLE menu_log_sample = 0;
+static DWORD last_log_sound_time = 0;
+
 char	filename[512];
 void Console::AddLog(const char* fmt, ...) IM_FMTARGS(2)
-{	
-	//PERF_BEGIN("void Console::AddLog(const char* fmt, ...) IM_FMTARGS(2)");
-
-	traceLastFunc("void Console::AddLog(const char* fmt, ...) IM_FMTARGS(2)");
-	// FIXME-OPT
+{
 	char buf[0x1000];
-	static int c = 0;
 	va_list args;
 	va_start(args, fmt);
 	vsnprintf(buf, IM_ARRAYSIZE(buf), fmt, args);
 	buf[IM_ARRAYSIZE(buf) - 1] = 0;
 	va_end(args);
-	Items.push_back(Strdup(cp1251_to_utf8(buf).c_str()));
 
-	static bool bmenu_log_message_a = false;
-	if (sn->bmenu_log_message.enabled)
+	// 1. Потокобезопасная запись в вектор консоли
 	{
-		//BASS_Init(-1, 44100, BASS_DEVICE_CPSPEAKERS, GetActiveWindow(), NULL);
-		BASS_Init(-1, 44100, 0, 0, NULL);
-		if (!bmenu_log_message_a)
+		std::lock_guard<std::mutex> lock(logMutex); // Защита от краша при вызове из разных потоков!
+
+		// Ограничиваем историю (например, 1000 строк), чтобы консоль не съедала всю память и не лагала
+		if (Items.Size >= 1000)
 		{
-			//sn->con.AddLog("[info]: menu log message Enabled");
-			bmenu_log_message_a = 1;
+			free(Items[0]);
+			Items.erase(Items.begin());
 		}
 
-		_snprintf(filename, sizeof(filename), "%s\\%s\\%s", GetExePath().c_str(), PROJECT_FOLDER, BE_MENU_LOGMESSAGEMP3);
-		menu_log_sample = BASS_SampleLoad(false, filename, 0, 0, 1, NULL);
-		menu_log_message = BASS_SampleGetChannel(menu_log_sample, FALSE);
-		BASS_ChannelPlay(menu_log_message, FALSE);
-		QWORD len = BASS_ChannelGetLength(menu_log_message, BASS_POS_BYTE);
-		DWORD time = BASS_ChannelBytes2Seconds(menu_log_message, len);
-
-		if (BASS_ChannelIsActive(menu_log_message) == BASS_ACTIVE_PLAYING)
-		{
-			BASS_ChannelSetAttribute(menu_log_message, BASS_ATTRIB_VOL, (float)sn->menu_log_message_volume / 100);
-		}
+		Items.push_back(Strdup(cp1251_to_utf8(buf).c_str()));
 	}
-	else
+
+	// 2. Безопасное воспроизведение звука без чтения файла с диска каждый раз
+	if (sn && sn->bmenu_log_message.enabled && g_bBassAvailable)
 	{
-		if (bmenu_log_message_a)
+		DWORD now = GetTickCount();
+		// Защита от спама: проигрываем звук не чаще чем раз в 80 мс
+		if (now - last_log_sound_time >= 80)
 		{
-			//sn->con.AddLog("[info]:  menu log message Disabled");			
-			bmenu_log_message_a = 0;
-		}
+			last_log_sound_time = now;
 
-		if (bmenu_log_message_a == 0)
-		{
-			if (BASS_ChannelIsActive(menu_log_message) == BASS_ACTIVE_PLAYING)
+			// Загружаем сэмпл в память ТОЛЬКО ОДИН РАЗ при первом сообщении
+			if (menu_log_sample == 0)
 			{
-				BASS_SampleFree(menu_log_sample);
-				BASS_ChannelPause(menu_log_message);
+				char filename[512];
+				_snprintf_s(filename, sizeof(filename), _TRUNCATE, "%s\\%s\\%s", GetExePath().c_str(), PROJECT_FOLDER, BE_MENU_LOGMESSAGEMP3);
+				// max = 4 позволяет накладывать до 4 звуков друг на друга без обрыва
+				menu_log_sample = BASS_SampleLoad(FALSE, filename, 0, 0, 4, BASS_SAMPLE_OVER_POS);
+			}
 
-				//sn->con.AddLog("BASS_ChannelStop");
+			if (menu_log_sample != 0)
+			{
+				HCHANNEL ch = BASS_SampleGetChannel(menu_log_sample, FALSE);
+				if (ch)
+				{
+					BASS_ChannelSetAttribute(ch, BASS_ATTRIB_VOL, (float)sn->menu_log_message_volume / 100.0f);
+					BASS_ChannelPlay(ch, TRUE);
+				}
 			}
 		}
 	}
-	//PlaySound(MAKEINTRESOURCE(IDR_WAVE2),\
-		NULL, SND_RESOURCE | SND_FILENAME | SND_ASYNC);	
-
-	//PERF_END();
-	//PERF_STATS("void Console::AddLog(const char* fmt, ...) IM_FMTARGS(2)",5);
 }
 
 void Console::Draw(const char* title)
@@ -162,48 +157,51 @@ void Console::Draw(const char* title)
 	// Переменная для хранения строки, по которой кликнули
 	static int s_clicked_index = -1;
 
-
-	// === Цикл: рисуем строки ===
-	for (int i = 0; i < Items.Size; i++)
-	{		
-		const char* item = Items[i];
-
-		if (!Filter.PassFilter(Items[i])) continue;
-
-		ImGui::TextWithColors(item);
-
-		// Если ПКМ по строке — запоминаем индекс и открываем меню
-		if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(ImGuiMouseButton_Right))
-		{
-			s_clicked_index = i;
-			ImGui::OpenPopup("console_context_menu");
-		}
-	}
-
-	// === Один раз: рисуем контекстное меню ===
-	if (ImGui::BeginPopup("console_context_menu"))
 	{
-		const char* item = (s_clicked_index >= 0 && s_clicked_index < Items.Size)
-			? Items[s_clicked_index] : "";
+		std::lock_guard<std::mutex> lock(logMutex);
 
-		if (ImGui::Selectable(u8"Копировать строку"))
+		// === Цикл: рисуем строки ===
+		for (int i = 0; i < Items.Size; i++)
 		{
-			if (s_clicked_index >= 0)
-				ImGui::SetClipboardText(item);
-		}
+			const char* item = Items[i];
 
-		if (ImGui::Selectable(u8"Копировать всё"))
-		{
-			std::string full;
-			for (int j = 0; j < Items.Size; j++)
+			if (!Filter.PassFilter(Items[i])) continue;
+
+			ImGui::TextWithColors(item);
+
+			// Если ПКМ по строке — запоминаем индекс и открываем меню
+			if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(ImGuiMouseButton_Right))
 			{
-				full += Items[j];
-				if (j < Items.Size - 1) full += "\n";
+				s_clicked_index = i;
+				ImGui::OpenPopup("console_context_menu");
 			}
-			ImGui::SetClipboardText(full.c_str());
 		}
 
-		ImGui::EndPopup();
+		// === Один раз: рисуем контекстное меню ===
+		if (ImGui::BeginPopup("console_context_menu"))
+		{
+			const char* item = (s_clicked_index >= 0 && s_clicked_index < Items.Size)
+				? Items[s_clicked_index] : "";
+
+			if (ImGui::Selectable(u8"Копировать строку"))
+			{
+				if (s_clicked_index >= 0)
+					ImGui::SetClipboardText(item);
+			}
+
+			if (ImGui::Selectable(u8"Копировать всё"))
+			{
+				std::string full;
+				for (int j = 0; j < Items.Size; j++)
+				{
+					full += Items[j];
+					if (j < Items.Size - 1) full += "\n";
+				}
+				ImGui::SetClipboardText(full.c_str());
+			}
+
+			ImGui::EndPopup();
+		}
 	}
 
 	if (ScrollToBottom || (AutoScroll && ImGui::GetScrollY() >= ImGui::GetScrollMaxY()))

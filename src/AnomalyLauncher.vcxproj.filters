@@ -517,11 +517,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="Resource.rc">
-      <Filter>Engine\Resources</Filter>
-    </ResourceCompile>
-  </ItemGroup>
-  <ItemGroup>
     <Image Include="icon.ico">
       <Filter>Engine\Resources</Filter>
     </Image>
@@ -530,5 +525,33 @@
     <None Include="E:\AnomalyPZ\AnomalyLauncher\7za.exe">
       <Filter>Engine\Resources</Filter>
     </None>
+    <None Include="bass.dll">
+      <Filter>Engine\Resources</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Media Include="be_menu_file_downloading.mp3">
+      <Filter>Engine\Resources</Filter>
+    </Media>
+    <Media Include="be_menu_log_message.mp3">
+      <Filter>Engine\Resources</Filter>
+    </Media>
+    <Media Include="be_menu_main_item_nav.mp3">
+      <Filter>Engine\Resources</Filter>
+    </Media>
+    <Media Include="be_menu_nav.mp3">
+      <Filter>Engine\Resources</Filter>
+    </Media>
+    <Media Include="be_menu_select.mp3">
+      <Filter>Engine\Resources</Filter>
+    </Media>
+    <Media Include="be_theme.mp3">
+      <Filter>Engine\Resources</Filter>
+    </Media>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Resource.rc">
+      <Filter>Engine\Resources</Filter>
+    </ResourceCompile>
   </ItemGroup>
 </Project>

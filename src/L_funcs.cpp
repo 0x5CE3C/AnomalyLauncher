@@ -19,68 +19,9 @@ void funcs_enabler()
 	GetLaunchparams();
 		
 
-	static bool restore_extractor_by_memory = false;
-	bool restore_extractor_enabled = true;
+	RestoreExtractor();	
 
-	if (restore_extractor_enabled)
-	{
-		if (!restore_extractor_by_memory)
-		{
-			sn->con.AddLog("[info]: Проверка существования экстрактора запущена");
-			restore_extractor_by_memory = 1;
-		}
-		
-		int createpfolder = 0;
-
-		std::string pfolder = GetExePath() + "\\" + PROJECT_FOLDER;
-		if (fsm->FolderExist(pfolder.c_str()))
-		{
-			///sn->con.AddLog(u8"{00BBBB}папка для обновлений найдена: %s", pfolder.c_str());
-			if (fsm->FileExist(zipPath.c_str()) == false)
-			{
-				sn->con.AddLog("[info]: Экстрактор не обнаружен, восстановление из памяти Лаунчера");
-				ExtractRes(IDR_EXTRACTOR1, _T("EXTRACTOR"), zipPath.c_str());
-				restore_extractor_enabled = false;
-			}
-			else
-			{
-				//sn->con.AddLog("[info]: Экстрактор обнаружен, пропуск восстановления");
-				restore_extractor_enabled = false;
-			}
-		}
-		else
-		{
-			sn->con.AddLog("[info]:{FF0000}папка для конфигураций не найдена!");
-			if ((!fsm->FolderExist(pfolder.c_str())))
-			{
-				fsm->CreateFolder(pfolder.c_str());
-				sn->con.AddLog("[info]:{00BB00}папка для конфигураций создана!");
-
-
-				if (fsm->FileExist(zipPath.c_str()) == false)
-				{
-					sn->con.AddLog("[info]: Экстрактор не обнаружен, восстановление из памяти Лаунчера");
-					ExtractRes(IDR_EXTRACTOR1, _T("EXTRACTOR"), zipPath.c_str());
-					restore_extractor_enabled = false;
-				}
-				else
-				{
-					//sn->con.AddLog("[info]: Экстрактор обнаружен, пропуск восстановления");
-					restore_extractor_enabled = false;
-				}
-			}
-		}		
-
-		
-	}
-	else
-	{
-		if (restore_extractor_by_memory)
-		{
-			sn->con.AddLog("[info]: Проверка существования экстрактора выключена");
-			restore_extractor_by_memory = 0;
-		}
-	}
+	RestoreAudioFiles();
 
 
 
@@ -345,9 +286,9 @@ void funcs_enabler()
 
 
 	static bool playbackground_a = false;
-	if (sn->playbackgroundtheme.enabled)
+	if (sn->playbackgroundtheme.enabled && g_bBassAvailable)
 	{
-		BASS_Init(-1, 44100, BASS_DEVICE_CPSPEAKERS, GetActiveWindow(), NULL);
+		//BASS_Init(-1, 44100, BASS_DEVICE_CPSPEAKERS, GetActiveWindow(), NULL);
 		if (!playbackground_a)
 		{
 			sn->con.AddLog("[info]: menu background music Enabled");
@@ -534,3 +475,134 @@ bool DetectLaunchbyModOrganizer()
 }
 
 
+void RestoreExtractor()
+{
+	static bool restore_extractor_by_memory = false;
+	bool restore_extractor_enabled = true;
+
+	if (restore_extractor_enabled)
+	{
+		if (!restore_extractor_by_memory)
+		{
+			sn->con.AddLog("[info]: Проверка существования экстрактора запущена");
+			restore_extractor_by_memory = 1;
+		}
+
+		int createpfolder = 0;
+
+		std::string pfolder = GetExePath() + "\\" + PROJECT_FOLDER;
+		if (fsm->FolderExist(pfolder.c_str()))
+		{
+			///sn->con.AddLog(u8"{00BBBB}папка для обновлений найдена: %s", pfolder.c_str());
+			if (fsm->FileExist(zipPath.c_str()) == false)
+			{
+				sn->con.AddLog("[info]: Экстрактор не обнаружен, восстановление из памяти Лаунчера");
+				ExtractRes(IDR_EXTRACTOR1, _T("EXTRACTOR"), zipPath.c_str());
+				restore_extractor_enabled = false;
+			}
+			else
+			{
+				//sn->con.AddLog("[info]: Экстрактор обнаружен, пропуск восстановления");
+				restore_extractor_enabled = false;
+			}
+		}
+		else
+		{
+			sn->con.AddLog("[info]:{FF0000}папка для конфигураций не найдена!");
+			if ((!fsm->FolderExist(pfolder.c_str())))
+			{
+				fsm->CreateFolder(pfolder.c_str());
+				sn->con.AddLog("[info]:{00BB00}папка для конфигураций создана!");
+
+
+				if (fsm->FileExist(zipPath.c_str()) == false)
+				{
+					sn->con.AddLog("[info]: Экстрактор не обнаружен, восстановление из памяти Лаунчера");
+					ExtractRes(IDR_EXTRACTOR1, _T("EXTRACTOR"), zipPath.c_str());
+					restore_extractor_enabled = false;
+				}
+				else
+				{
+					//sn->con.AddLog("[info]: Экстрактор обнаружен, пропуск восстановления");
+					restore_extractor_enabled = false;
+				}
+			}
+		}
+
+
+	}
+	else
+	{
+		if (restore_extractor_by_memory)
+		{
+			sn->con.AddLog("[info]: Проверка существования экстрактора выключена");
+			restore_extractor_by_memory = 0;
+		}
+	}
+
+
+};
+
+
+void RestoreAudioFiles()
+{
+	static bool restore_audio_by_memory = false;
+	bool restore_audio_enabled = true;
+
+	if (restore_audio_enabled)
+	{
+		if (!restore_audio_by_memory)
+		{
+			sn->con.AddLog("[info]: Проверка существования аудиофайлов запущена");
+			restore_audio_by_memory = true;
+		}
+
+		
+		std::string audioFolder = GetExePath() + "\\" + PROJECT_FOLDER;
+
+		if (!fsm->FolderExist(audioFolder.c_str()))
+		{
+			sn->con.AddLog("[info]:{FF0000}Папка для аудиофайлов не найдена!");
+			fsm->CreateFolder(audioFolder.c_str());
+			sn->con.AddLog("[info]:{00BB00}Папка для аудиофайлов создана!");
+		}
+
+		
+		struct AudioRes {
+			const char* filename;
+			int resourceId;
+		};
+
+		
+		AudioRes audioFiles[] = {
+			{ BE_MENU_ITEM_NAVMP3,     IDR_MP3_ITEM_NAV },
+			{ BE_MENU_SELECTMP3,       IDR_MP3_SELECT },
+			{ BE_MENU_NAVMP3,          IDR_MP3_NAV },
+			{ BE_MENU_LOGMESSAGEMP3,   IDR_MP3_LOG_MESSAGE },
+			{ BE_MENU_MAINTHEME,       IDR_MP3_MAIN_THEME },
+			{ BE_MENU_FILEDOWNLOADING, IDR_MP3_FILE_DOWNLOADING }
+		};
+
+		for (const auto& audio : audioFiles)
+		{
+			std::string fullPath = audioFolder + "\\" + audio.filename;
+
+			if (!fsm->FileExist(fullPath.c_str()))
+			{
+				sn->con.AddLog("[info]: Аудиофайл %s не обнаружен, восстановление из памяти...", audio.filename);
+				// ЗАМЕНИТЕ _T("MP3") на тип ресурса, под которым вы импортировали файлы (например, _T("WAVE") или _T("RCDATA"))
+				ExtractRes(audio.resourceId, _T("MUSIC"), fullPath.c_str());
+			}
+		}
+
+		restore_audio_enabled = false;
+	}
+	else
+	{
+		if (restore_audio_by_memory)
+		{
+			sn->con.AddLog("[info]: Проверка существования аудиофайлов выключена");
+			restore_audio_by_memory = false;
+		}
+	}
+}

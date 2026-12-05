@@ -148,7 +148,7 @@ int Load()
 
 		sn->set.modpack_version = ini.GetSection("modules")->GetValue("modpack_version", "0.0.0.1").AsString();
 
-		sn->buseMO2.enabled = ini.GetSection("settings")->GetValue("buseMO2_enabled", false).AsBool();
+		sn->buseMO2.enabled = ini.GetSection("settings")->GetValue("buseMO2_enabled", true).AsBool();
 
 		sn->playbackgroundtheme.enabled = ini.GetSection("settings")->GetValue("playbackgroundtheme_enabled", true).AsBool();
 		sn->background_music_volume = ini.GetSection("settings")->GetValue("background_music_volume", 50).AsInt();
@@ -181,7 +181,7 @@ int Load()
 		sn->umode.filelist_url = ini.GetSection("modpack")->GetValue("umode.filelist_url", "URL").AsString();
 		sn->umode.lastupdates_url = ini.GetSection("modpack")->GetValue("umode.lastupdates_url", "URL").AsString();
 
-		sn->disable_update_modpack_button.enabled = ini.GetSection("modpack")->GetValue("disable_update_modpack_button_enabled", true).AsBool();
+		sn->disable_update_modpack_button.enabled = ini.GetSection("modpack")->GetValue("disable_update_modpack_button_enabled", false).AsBool();
 
 		sn->latest_temp_ver_mp = ini.GetSection("modpack")->GetValue("latest_temp_ver_mp", "unknown").AsString();
 

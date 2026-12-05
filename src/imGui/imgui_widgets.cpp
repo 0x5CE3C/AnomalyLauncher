@@ -799,10 +799,10 @@ bool ImGui::ButtonEx(const char* label, const ImVec2& size_arg, ImGuiButtonFlags
     if (pressed) {
 
         static bool menu_item_nav_a = false;
-        if (sn->bmenu_item_nav.enabled)
+        if (sn->bmenu_item_nav.enabled && g_bBassAvailable)
         {
             //BASS_Init(-1, 44100, BASS_DEVICE_CPSPEAKERS, GetActiveWindow(), NULL);
-            BASS_Init(-1, 44100, 0, 0, NULL);
+            //BASS_Init(-1, 44100, 0, 0, NULL);
             if (!menu_item_nav_a)
             {
                 sn->con.AddLog("[info]: menu item nav Enabled");                                             
@@ -1317,10 +1317,10 @@ bool ImGui::Checkbox(const char* label, bool* v)
         checked = !checked;        
 
             static bool bmenu_select_a = false;
-            if (sn->bmenu_select.enabled)
+            if (sn->bmenu_select.enabled && g_bBassAvailable)
             {
                 //BASS_Init(-1, 44100, BASS_DEVICE_CPSPEAKERS, GetActiveWindow(), NULL);
-                BASS_Init(-1, 44100, 0, 0, NULL);
+                //BASS_Init(-1, 44100, 0, 0, NULL);
                 if (!bmenu_select_a)
                 {
                     sn->con.AddLog("[info]: menu select Enabled");
@@ -2049,10 +2049,10 @@ bool ImGui::BeginCombo(const char* label, const char* preview_value, ImGuiComboF
             
            
             static bool bmenu_select_a = false;
-            if (sn->bmenu_select.enabled)
+            if (sn->bmenu_select.enabled && g_bBassAvailable)
             {
                 //BASS_Init(-1, 44100, BASS_DEVICE_CPSPEAKERS, GetActiveWindow(), NULL);
-                BASS_Init(-1, 44100, 0, 0, NULL);
+                //BASS_Init(-1, 44100, 0, 0, NULL);
                 if (!bmenu_select_a)
                 {
                     sn->con.AddLog("[info]: menu select Enabled");
@@ -2350,10 +2350,10 @@ bool ImGui::Combo(const char* label, int* current_item, const char* items_separa
    
     if (value_changed) {        
         static bool menu_item_nav_a = false;
-        if (sn->bmenu_item_nav.enabled)
+        if (sn->bmenu_item_nav.enabled && g_bBassAvailable)
         {
             //BASS_Init(-1, 44100, BASS_DEVICE_CPSPEAKERS, GetActiveWindow(), NULL);
-            BASS_Init(-1, 44100, 0, 0, NULL);
+            //BASS_Init(-1, 44100, 0, 0, NULL);
             if (!menu_item_nav_a)
             {
                 sn->con.AddLog("[info]: menu item nav Enabled");
@@ -10635,9 +10635,9 @@ bool    ImGui::TabItemEx(ImGuiTabBar* tab_bar, const char* label, bool* p_open, 
     {                    
                                           
             static bool bmenu_nav = false;
-            if (sn->bmenu_nav.enabled)
+            if (sn->bmenu_nav.enabled && g_bBassAvailable)
             {                
-                BASS_Init(-1, 44100, 0, 0, NULL);
+                //BASS_Init(-1, 44100, 0, 0, NULL);
                 if (!bmenu_nav)
                 {
                     sn->con.AddLog("[info]: menu nav Enabled");

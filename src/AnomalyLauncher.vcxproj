@@ -74,6 +74,7 @@
       <IgnoreAllDefaultLibraries>false</IgnoreAllDefaultLibraries>
       <UACExecutionLevel>AsInvoker</UACExecutionLevel>
       <EnableUAC>true</EnableUAC>
+      <DelayLoadDLLs>bass.dll</DelayLoadDLLs>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -223,13 +224,22 @@
     <ClCompile Include="ZipPacker.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="Resource.rc" />
-  </ItemGroup>
-  <ItemGroup>
     <Image Include="icon.ico" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="bass.dll" />
     <None Include="E:\AnomalyPZ\AnomalyLauncher\7za.exe" />
+  </ItemGroup>
+  <ItemGroup>
+    <Media Include="be_menu_file_downloading.mp3" />
+    <Media Include="be_menu_log_message.mp3" />
+    <Media Include="be_menu_main_item_nav.mp3" />
+    <Media Include="be_menu_nav.mp3" />
+    <Media Include="be_menu_select.mp3" />
+    <Media Include="be_theme.mp3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Resource.rc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

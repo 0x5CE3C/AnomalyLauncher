@@ -1,5 +1,7 @@
 #pragma once
 
+#include <mutex>
+
 struct stCommand {
     const char* name;
     const char* description;
@@ -10,6 +12,7 @@ struct stCommand {
 
 struct Console
 {
+    std::mutex logMutex;
 
     char                  InputBuf[256];
     ImVector<char*>       Items;

@@ -385,3 +385,80 @@ int CleanupPartFiles(const std::string& dir) {
 
 	return count;
 }
+
+
+bool g_bBassAvailable = false;
+
+// Проверка на повреждения bass.dll
+bool IsBassDllValid(const std::string& path)
+{
+	if (!fsm->FileExist(path.c_str()))
+		return false;
+
+	
+	HMODULE hTest = LoadLibraryExA(path.c_str(), NULL, DONT_RESOLVE_DLL_REFERENCES);
+	if (!hTest)
+		return false;
+
+	
+	FARPROC pInit = GetProcAddress(hTest, "BASS_Init");
+	FreeLibrary(hTest);
+
+	return (pInit != nullptr);
+}
+
+
+bool CheckBassDllExist()
+{
+	std::string bassPath = GetExePath() + "\\bass.dll";
+
+	if (!IsBassDllValid(bassPath))
+	{
+		sn->con.AddLog("[Аудио модуль]:{FF0000} Библиотека bass.dll отсутствует или повреждена, восстановление из памяти лаунчера...");
+
+		if (fsm->FileExist(bassPath.c_str()))
+		{
+			DeleteFileA(bassPath.c_str());
+		}
+
+		ExtractRes(IDR_BASS_DLL2, "BASS_DLL", bassPath.c_str());
+
+		if (!IsBassDllValid(bassPath))
+		{
+			sn->con.AddLog("[Аудио модуль]:{FF0000} Не удалось восстановить рабочую bass.dll! Звук отключен.");
+			return false;
+		}
+
+		sn->con.AddLog("[Аудио модуль]:{00BB00} Библиотека bass.dll успешно восстановлена!");
+	}
+
+	return true;
+}
+
+bool SafeBassInit()
+{
+	__try
+	{
+		return BASS_Init(-1, 44100, 0, 0, NULL) != FALSE;
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER)
+	{
+		return false;
+	}
+}
+
+void InitAudioSystem()
+{
+	if (CheckBassDllExist())
+	{
+		if (SafeBassInit())
+		{
+			g_bBassAvailable = true;
+			sn->con.AddLog("[Аудио модуль]:{FFFF00} Инициализация завершена.");
+		}
+		else
+		{
+			sn->con.AddLog("[Аудио модуль]:{FF0000} Ошибка инициализации аудиоустройства (BASS_Init).");
+		}
+	}
+}

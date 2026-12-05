@@ -62,6 +62,34 @@ IDI_ICON1               ICON                    "icon.ico"
 
 IDR_EXTRACTOR1          EXTRACTOR               "E:\\AnomalyPZ\\AnomalyLauncher\\7za.exe"
 
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// BASS_DLL
+//
+
+IDR_BASS_DLL2           BASS_DLL                "bass.dll"
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// MUSIC
+//
+
+IDR_MP3_FILE_DOWNLOADING        MUSIC                   "be_menu_file_downloading.mp3"
+
+IDR_MP3_LOG_MESSAGE             MUSIC                   "be_menu_log_message.mp3"
+
+IDR_MP3_ITEM_NAV                MUSIC                   "be_menu_main_item_nav.mp3"
+
+IDR_MP3_NAV                     MUSIC                   "be_menu_nav.mp3"
+
+IDR_MP3_SELECT                  MUSIC                   "be_menu_select.mp3"
+
+IDR_MP3_MAIN_THEME              MUSIC                   "be_theme.mp3"
+
+
+
 #endif    // Русский (Россия) resources
 /////////////////////////////////////////////////////////////////////////////
 

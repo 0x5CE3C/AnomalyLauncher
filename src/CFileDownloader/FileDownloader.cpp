@@ -147,10 +147,10 @@ void    ProgressBarInfo(const char* info, ...)IM_FMTARGS(2)
     /// </summary>    
         // ”правление звуком загрузки
     static bool bmenu_file_download_a = false;
-    if (sn->bmenu_file_download.enabled)
+    if (sn->bmenu_file_download.enabled && g_bBassAvailable)
     {
         //BASS_Init(-1, 44100, BASS_DEVICE_CPSPEAKERS, GetActiveWindow(), NULL);
-        BASS_Init(-1, 44100, 0, 0, NULL);
+        //BASS_Init(-1, 44100, 0, 0, NULL);
         if (!bmenu_file_download_a)
         {
             sn->con.AddLog("[info]: menu file download sound Enabled");

@@ -88,10 +88,10 @@ bool ImGuiToggleRenderer::Render()
     {        
         char	filename[512];
         static bool bmenu_log_message_a = false;
-        if (sn->bmenu_log_message.enabled)
+        if (sn->bmenu_log_message.enabled && g_bBassAvailable)
         {
             //BASS_Init(-1, 44100, BASS_DEVICE_CPSPEAKERS, GetActiveWindow(), NULL);
-            BASS_Init(-1, 44100, 0, 0, NULL);
+            //BASS_Init(-1, 44100, 0, 0, NULL);
             if (!bmenu_log_message_a)
             {
                 //sn->con.AddLog("[info]: menu log message Enabled");

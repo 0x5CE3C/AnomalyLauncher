@@ -25,6 +25,9 @@ void sn_init()
 
 		Load();
 
+		InitAudioSystem();
+
+
 		InitLauncher();
 
 		if (!HttpClient::getInstance()->init())

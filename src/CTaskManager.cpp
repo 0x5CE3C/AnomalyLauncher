@@ -13,7 +13,7 @@ Task::Task(uint32_t id, std::function<void()> func, TaskType type)
 TaskExecutor::TaskExecutor() {
     traceLastFunc("TaskExecutor::TaskExecutor();");
     try {
-        sn->con.AddLog("{FFFF00}[Менеджер задач]: Инициализация завершена");
+        sn->con.AddLog("[Менеджер задач]:{FFFF00} Инициализация завершена.");
 
         // Создаем экземпляр обертки
         twInstance = ThreadWrapper::create();

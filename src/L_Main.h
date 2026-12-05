@@ -71,7 +71,7 @@ const struct stradio sradio[MAX_RADIO_STATIONS] =
 	{ 25, u8"{FFFFFF}[Record Маятник Фуко]{00FFFF}", "https://radiorecord.hostingradio.ru/mf96.aacp" },
 	{ 26, "{FFFFFF}[Record Chill House]{00FFFF}", "https://radiorecord.hostingradio.ru/chillhouse96.aacp" },
 	{ 27, "{FFFFFF}[Record Trancemission]{00FFFF}", "https://radiorecord.hostingradio.ru/tm96.aacp" },
-	{ 28, "{FFFFFF}[Record Record 80-х]{00FFFF}", "https://radiorecord.hostingradio.ru/198096.aacp" },
+	{ 28, "{FFFFFF}[Record Record 80-x]{00FFFF}", "https://radiorecord.hostingradio.ru/198096.aacp" },
 	{ 29, "{FFFFFF}[Record Russian Gold]{00FFFF}", "https://radiorecord.hostingradio.ru/russiangold96.aacp" },
 	{ 30, "{FFFFFF}[Record Pirate Station]{00FFFF}", "https://radiorecord.hostingradio.ru/ps96.aacp" },
 	{ 31, "{FFFFFF}[Record Record Gold]{00FFFF}", "https://radiorecord.hostingradio.ru/gold96.aacp" },
