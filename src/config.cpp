@@ -188,6 +188,16 @@ int Load()
 		sn->set.httpclient_limit_speed_type = ini.GetSection("settings")->GetValue("httpclient_limit_speed_type", 7).AsInt();
 
 
+		// «ащита от выхода за пределы массива, если в .ini прописали кривое число
+		int speedIdx = sn->set.httpclient_limit_speed_type;
+		int maxSpeedIdx = static_cast<int>(std::size(g_speedOptionsBps)) - 1;
+		if (speedIdx < 0 || speedIdx > maxSpeedIdx) {
+			speedIdx = 0;
+			sn->set.httpclient_limit_speed_type = 0;
+		}
+
+		// —разу передаем загруженный лимит в HttpClient
+		HttpClient::getInstance()->setBandwidthLimit(g_speedOptionsBps[speedIdx]);
 
 		
 		/*sn->set.font_size = ini.GetSection("style")->GetValue("font_size", 17).AsInt();

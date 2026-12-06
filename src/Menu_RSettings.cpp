@@ -71,18 +71,18 @@ void Menu_render_settings()
 
 	// 0 = без лимита, дальше в байтах
 	static const uint64_t options_bps[] = {
-		0,
-		1 * 1024 * 1024,        // 1 МБ/с
-		2 * 1024 * 1024,        // 2 МБ/с
-		5 * 1024 * 1024,        // 5 МБ/с
-		10 * 1024 * 1024,        // 10 МБ/с
-		20 * 1024 * 1024,
-		30 * 1024 * 1024,
-		40 * 1024 * 1024,
-		50 * 1024 * 1024,
-		60 * 1024 * 1024,
-		70 * 1024 * 1024,
-		80 * 1024 * 1024
+		0ULL,
+		1ULL * 1024ULL * 1024ULL,        // 1 МБ/с
+		2ULL * 1024ULL * 1024ULL,        // 2 МБ/с
+		5ULL * 1024ULL * 1024ULL,        // 5 МБ/с
+		10ULL * 1024ULL * 1024ULL,       // 10 МБ/с
+		20ULL * 1024ULL * 1024ULL,
+		30ULL * 1024ULL * 1024ULL,
+		40ULL * 1024ULL * 1024ULL,
+		50ULL * 1024ULL * 1024ULL,
+		60ULL * 1024ULL * 1024ULL,
+		70ULL * 1024ULL * 1024ULL,
+		80ULL * 1024ULL * 1024ULL
 	};
 
 	// Правильный массив указателей (так Combo работает корректно)
@@ -104,28 +104,18 @@ void Menu_render_settings()
 	const size_t labelCount = IM_ARRAYSIZE(labels);
 
 	// Текущее значение: ищем индекс в массиве
-	uint64_t currentBps = HttpClient::getInstance()->GetMaxDownloadSpeedBps();
 	int selected_index = sn->set.httpclient_limit_speed_type;
-
-	for (size_t i = 0; i < IM_ARRAYSIZE(options_bps); ++i) {
-		if (currentBps == options_bps[i]) {
-			selected_index = static_cast<int>(i);
-			break;
-		}
+	if (selected_index < 0 || selected_index >= static_cast<int>(labelCount)) {
+		selected_index = 0;
 	}
-	// Если не совпало — оставляем как есть (или можно принудительно ставить 0)
 
 	ImGui::PushItemWidth(180);
 	if (ImGui::Combo(u8"[Лимит скорости]", &selected_index, labels, labelCount)) {
-		uint64_t newBps = options_bps[selected_index];
-		HttpClient::getInstance()->setBandwidthLimit(newBps);
-		//sn->con.AddLog("Bandwidth limit changed to %llu Bps", newBps);
+		sn->set.httpclient_limit_speed_type = selected_index;
+		HttpClient::getInstance()->setBandwidthLimit(g_speedOptionsBps[selected_index]);
 	}
 	ImGui::PopItemWidth();
 
-	// Безопасный выбор строки для отображения
-	//const char* limitLabel = (currentBps == 0) ? labels[0] : labels[selected_index];
-	//ImGui::Text(u8"Текущий лимит: %s", limitLabel);
 
 	ImGui::EndGroup();
 	

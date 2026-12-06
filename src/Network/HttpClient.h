@@ -26,6 +26,22 @@ typedef enum
 
 }Http_Client_Response;
 
+
+static const uint64_t g_speedOptionsBps[] = {
+	0ULL,
+	1ULL * 1024ULL * 1024ULL,  // 0: Без лимита, 1: 1 МБ/с
+	2ULL * 1024ULL * 1024ULL,  // 2: 2 МБ/с
+	5ULL * 1024ULL * 1024ULL,  // 3: 5 МБ/с
+	10ULL * 1024ULL * 1024ULL, // 4: 10 МБ/с
+	20ULL * 1024ULL * 1024ULL, // 5: 20 МБ/с
+	30ULL * 1024ULL * 1024ULL, // 6: 30 МБ/с
+	40ULL * 1024ULL * 1024ULL, // 7: 40 МБ/с (дефолт при отсутствии в ini)
+	50ULL * 1024ULL * 1024ULL, // 8: 50 МБ/с
+	60ULL * 1024ULL * 1024ULL, // 9: 60 МБ/с
+	70ULL * 1024ULL * 1024ULL, // 10: 70 МБ/с
+	80ULL * 1024ULL * 1024ULL  // 11: 80 МБ/с
+};
+
 class HttpClient
 {
 public:

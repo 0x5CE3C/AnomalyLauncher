@@ -9,7 +9,7 @@ double HttpClient::downloadFileLength = -1;
 curl_off_t HttpClient::resumeByte = -1;
 time_t HttpClient::lastTime = 0;
 
-uint64_t HttpClient::m_maxDownloadSpeedBps = 10ULL * 1024ULL * 1024ULL; // 10 Mb/s default
+uint64_t HttpClient::m_maxDownloadSpeedBps = 0ULL; // 10 Mb/s default
 
 bool HttpClient::isDownloading = false;
 string HttpClient::filename_download = "N\\A";
@@ -657,4 +657,9 @@ cleanup_and_return:
 
 void HttpClient::setBandwidthLimit(uint64_t bps) {
 	m_maxDownloadSpeedBps = bps; // поле в классе
+
+	// Если прямо сейчас идет загрузка — применяем лимит мгновенно
+	if (currentHandle != nullptr) {
+		curl_easy_setopt(currentHandle, CURLOPT_MAX_RECV_SPEED_LARGE, static_cast<curl_off_t>(bps));
+	}
 }

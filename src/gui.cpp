@@ -760,6 +760,8 @@ void gui::Render() noexcept
 	// 
 	RenderImage(gui::device);
 
+	//RenderParticles();// XD
+
 	size = ImGui::GetWindowSize();
 	pos = ImGui::GetWindowPos();
 

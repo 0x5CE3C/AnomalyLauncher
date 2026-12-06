@@ -636,6 +636,12 @@ void clearzip()
                 if (!entry.is_regular_file()) continue;
 
                 auto ext = entry.path().extension().string();
+
+                const auto& ignorelist = entry.path();               
+
+                //пропуск архива с плагином MO2 
+                if (ignorelist.filename().string() == "pythoncore.zip") { continue; } 
+
                 if (ext == ".zip") {
                     // ВАЖНО: удаляем по полному пути, а не только по имени файла
                     std::error_code ec;
