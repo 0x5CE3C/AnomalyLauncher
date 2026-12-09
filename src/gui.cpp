@@ -16,6 +16,17 @@ extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(
 	LPARAM longParameter
 );
 
+// детект дл€ рендера на linux через wine
+static bool IsRunningOnWine() noexcept
+{
+	static const bool isWine = []() {
+		HMODULE ntdll = GetModuleHandleA("ntdll.dll");
+		return ntdll && GetProcAddress(ntdll, "wine_get_version") != nullptr;
+		}();
+	return isWine;
+}
+
+
 long __stdcall WindowProcess(
 	HWND window,
 	UINT message,
@@ -127,7 +138,12 @@ void gui::CreateHWindow(const char* windowName) noexcept
 	int posX = (screenWidth - WINDOW_WIDTH) / 2;
 	int posY = (screenHeight - WINDOW_HEIGHT) / 2;
 
-	window = CreateWindowEx(
+
+	const bool onWine = IsRunningOnWine();
+	const int winW = onWine ? WINDOW_WIDTH : 5;
+	const int winH = onWine ? WINDOW_HEIGHT : 5;
+
+	/*window = CreateWindowEx(
 		0,
 		PROJECT_NAME,
 		windowName,
@@ -140,9 +156,26 @@ void gui::CreateHWindow(const char* windowName) noexcept
 		0,
 		windowClass.hInstance,
 		0
-	);	
+	);	*/
 
-	ShowWindow(window, SW_HIDE);			
+
+	window = CreateWindowEx(
+		0,
+		PROJECT_NAME,
+		windowName,
+		WS_POPUP,
+		posX,
+		posY,
+		winW,
+		winH,
+		0,
+		0,
+		windowClass.hInstance,
+		0
+	);
+
+	ShowWindow(window, onWine ? SW_SHOW : SW_HIDE);
+	//ShowWindow(window, SW_HIDE);			
 	UpdateWindow(window);	
 
 	g_tray.Init(window, 1);   // +++ ƒќЅј¬»“№: создать иконку в трее +++
@@ -219,7 +252,12 @@ void gui::CreateImGui() noexcept
 
 	io.IniFilename = NULL;
 
-	io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
+	if (!IsRunningOnWine())
+	{
+		io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
+	}
+
+	//io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
 
 	io.DeltaTime = 1.0f / 60.0f;
 
@@ -293,7 +331,13 @@ void gui::EndRender() noexcept
 	device->SetRenderState(D3DRS_SCISSORTESTENABLE, FALSE);
 
 	//device->Clear(0, 0, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, D3DCOLOR_RGBA(0, 0, 0, 255), 1.0f, 0);
-	device->Clear(0, 0, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, D3DCOLOR_ARGB(0, 0, 0, 0), 1.0f, 0);
+
+	//device->Clear(0, 0, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, D3DCOLOR_ARGB(0, 0, 0, 0), 1.0f, 0);
+
+	const D3DCOLOR clearColor = IsRunningOnWine()
+		? D3DCOLOR_ARGB(255, 18, 18, 22)
+		: D3DCOLOR_ARGB(0, 0, 0, 0);
+	device->Clear(0, 0, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, clearColor, 1.0f, 0);	
 
 
 	if (device->BeginScene() >= 0)
@@ -740,12 +784,24 @@ void gui::Render() noexcept
 
 	static ImFuncs::TypewriterAnimator launcherAnimator(PROJECT_NAME, 2);
 
+	ImGuiWindowFlags windowFlags = ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize;
+
+	if (IsRunningOnWine())
+	{
+		ImGui::SetNextWindowPos({ 0.0f, 0.0f }, ImGuiCond_Always);
+	}
+	else
+	{
+		windowFlags |= ImGuiWindowFlags_NoBackground;
+	}
+
 	ImGui::SetNextWindowSize({ gui::WINDOW_WIDTH, gui::WINDOW_HEIGHT });
+
 
 	ImGui::Begin(
 		PROJECT_NAME,
 		&isRunning,
-		ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoBackground
+		windowFlags
 	);
 
 	{
@@ -786,7 +842,15 @@ void gui::Render() noexcept
 
 	if (ImGui::Button("--"))
 	{
-		g_tray.SetWindowVisible(false);
+		if (IsRunningOnWine())
+		{
+			ShowWindow(gui::window, SW_MINIMIZE);
+		}
+		else
+		{
+			g_tray.SetWindowVisible(false);
+		}
+		
 	}
 	ImFuncs::FastDescr(u8"{FF0008}свернуть");
 	ImGui::SameLine();
