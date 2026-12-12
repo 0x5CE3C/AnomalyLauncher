@@ -24,6 +24,16 @@ void funcs_enabler()
 	RestoreAudioFiles();
 
 
+	static bool sync_renderer = true;
+
+	if (sync_renderer)
+	{
+		SyncSettingsFromUserLtx();
+		sn->con.AddLog("{AAFFBB}[info]: Синхронизация рендера...");
+		sync_renderer = 0;
+	}
+
+
 
 	static bool dbg_a = false;
 	if (sn->dbg.enabled)

@@ -205,6 +205,9 @@
     <ClCompile Include="EmbeddedImages.cpp">
       <Filter>Helper_Textures</Filter>
     </ClCompile>
+    <ClCompile Include="UserltxSync.cpp">
+      <Filter>Funcs</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="targetver.h">
@@ -413,6 +416,9 @@
     </ClInclude>
     <ClInclude Include="MO2_helper_image_2.h">
       <Filter>Helper_Textures\textures</Filter>
+    </ClInclude>
+    <ClInclude Include="UserltxSync.h">
+      <Filter>Funcs</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

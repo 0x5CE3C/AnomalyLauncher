@@ -1,8 +1,13 @@
 #pragma once
 struct stsettings
 {		
-	int display_resolutions_type;
-	int render_type;
+	int render_type = 0;      // 0: DX8, 1: DX9, 2: DX10, 3: DX11
+	int dx9_render_mode = 2;  // 0: R2a (Статика DX9), 1: R2 (Динамика объектов), 2: R2.5 (Полная динамика)
+	int display_resolutions_type = 3; // По умолчанию 1920x1080 (индекс 3 в списке ниже)
+	int screen_mode_type = 0;         // 0: fullscreen, 1: borderless, 2: windowed
+
+
+
 	int support_AVX;
 	int debug_mode;
 	int shadow_map_type;

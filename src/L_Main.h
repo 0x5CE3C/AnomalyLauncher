@@ -3,6 +3,7 @@
 #include "cmds_funcs.h"
 #include "console.h"
 #include "structs.h"
+#include "UserltxSync.h"
 
 extern struct stsn* sn;
 

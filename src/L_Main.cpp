@@ -23,6 +23,8 @@ void sn_init()
 			CheckAnomalyLaucherFolder();
 		}
 
+		InitDisplayVidModes();
+
 		Load();
 
 		InitAudioSystem();

@@ -122,7 +122,8 @@ int Load()
 			op >> ini;
 	}
 						
-		sn->set.render_type = ini.GetSection("general")->GetValue("render_type", 0).AsInt();
+		sn->set.render_type = ini.GetSection("general")->GetValue("render_type", 0).AsInt();		
+
 		sn->set.shadow_map_type = ini.GetSection("general")->GetValue("smap_type", 0).AsInt();
 		//================= LAUNCH MODES ======================
 		sn->c60hz.enabled = ini.GetSection("general")->GetValue("block60hz_enabled", false).AsBool();

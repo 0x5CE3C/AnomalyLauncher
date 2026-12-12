@@ -34,7 +34,7 @@
     <LinkIncremental>false</LinkIncremental>
     <LibraryPath>D:\VSProjects\Projects_latest\[2new_anomaly_launcher\new_ver\src\DirectX;D:\VSProjects\Projects_latest\[2new_anomaly_launcher\new_ver\src\lib\curl\builds\libcurl-vc-x86-release-static-ipv6-sspi-schannel\lib;$(LibraryPath);$(DXSDK_DIR)\Lib\x86;D:\[VSProjects\[2new_anomaly_launcher\new_ver\src\lib\curl\builds\libcurl-vc-x86-release-static-ipv6-sspi-schannel\lib</LibraryPath>
     <IncludePath>$(IncludePath);$(DXSDK_DIR)\Include;D:\[VSProjects\[2new_anomaly_launcher\new_ver\src\include\curl</IncludePath>
-    <OutDir>E:\5365</OutDir>
+    <OutDir>E:\AnomalyPZ</OutDir>
     <ExternalIncludePath>D:\VSProjects\Projects_latest\[2new_anomaly_launcher\new_ver\src\lib\curl\builds\libcurl-vc-x86-release-static-ipv6-sspi-schannel\include;$(ExternalIncludePath)</ExternalIncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -136,6 +136,7 @@
     <ClInclude Include="Menu_Functions.h" />
     <ClInclude Include="main.h" />
     <ClInclude Include="RenderConfigEditor.h" />
+    <ClInclude Include="UserltxSync.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="scanner.h" />
     <ClInclude Include="structs.h" />
@@ -212,6 +213,7 @@
     </ClCompile>
     <ClCompile Include="Menu_RTasks.cpp" />
     <ClCompile Include="RenderConfigEditor.cpp" />
+    <ClCompile Include="UserltxSync.cpp" />
     <ClCompile Include="scanner.cpp" />
     <ClCompile Include="Systeminfo.cpp" />
     <ClCompile Include="themeconfig.cpp" />

@@ -3,41 +3,71 @@ using namespace ImGui;
 void Menu_render_general()
 {	
 	ImGui::SeparatorText(u8"Основные параметры запуска");
-	/*const char* resolutions = "\
-1920 x 1080\0\
-RP Undetected Names\0\
-Matrix Names\0\
-[Your Nickname]_num";
-ImGui::Combo(u8"Разрешение экрана", &sn->set.display_resolutions_type, resolutions);
-			ImGui::Separator();*/
+	if (ImGui::BeginTable("MainLaunchParamsTable", 2, ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingStretchSame))
+	{
 
-	const char* render_t = "\
-DirectX 8\0\
-DirectX 9\0\
-DirectX 10\0\
-DirectX 11";	
-	ImGui::PushItemWidth(200);	
-	ImGui::Combo(u8"[Рендер]", &sn->set.render_type, render_t);
-	//g_сhanged |= Edited();
-	ImGui::PopItemWidth();
-	//SameLine();
-	//ImFuncs::HelpDescr(u8"{FF0004}для ПК 10-14 года РЕКОМЕНДУЕТСЯ DirectX 8/9, для работы DirectX 9 выключить No_Ram_Textures(Удержание текстур в памяти) всё зависит от характеристик пк, 6-8 Гб оперативы достаточно для DirectX 10, всё что выше DirectX 11");/// R G B A
+		
 
-	ImGui::SameLine(0.0f, 40.0f);
-	ImGui::TextColored(ImVec4(2.00, 2.00, 2.00, 2.00), u8" | ");
-	ImGui::SameLine(0.0f, 40.0f);
+		// Строка 1
+		ImGui::TableNextRow();
+		ImGui::TableSetColumnIndex(0);
+		ImGui::PushItemWidth(200);
+		const char* currentResPreview = (!g_vidModesUi.empty() && sn->set.display_resolutions_type >= 0 && sn->set.display_resolutions_type < (int)g_vidModesUi.size())
+			? g_vidModesUi[sn->set.display_resolutions_type].c_str()
+			: "1920 x 1080";
+		if (ImGui::BeginCombo(u8"[Разрешение]", currentResPreview))
+		{
+			for (int i = 0; i < (int)g_vidModesUi.size(); i++)
+			{
+				bool isSelected = (sn->set.display_resolutions_type == i);
+				if (ImGui::Selectable(g_vidModesUi[i].c_str(), isSelected))
+				{
+					sn->set.display_resolutions_type = i;
+					UpdateSettingsInUserLtx();
+				}
+				if (isSelected)
+					ImGui::SetItemDefaultFocus();
+			}
+			ImGui::EndCombo();
+		}
+		ImGui::PopItemWidth();
 
-	const char* shadow_map = "\
-Shadow Map Size 1536\0\
-Shadow Map Size 2048\0\
-Shadow Map Size 2560\0\
-Shadow Map Size 3072\0\
-Shadow Map Size 4096";
-	ImGui::PushItemWidth(200);
-	ImGui::Combo(u8"[Размер Карты Теней]", &sn->set.shadow_map_type, shadow_map);
-	ImGui::PopItemWidth();
-	//SameLine();
-	//ImFuncs::HelpDescr(u8"{FF0003}изменяет качество теней, НЕ РЕКОМЕНДУЕТСЯ ставить высокое значение на слабых ПК, так как компу может стать плохо. :)");/// R G B A
+		ImGui::TableSetColumnIndex(1);
+		ImGui::PushItemWidth(200);
+		const char* screen_modes_ui = u8"Полноэкранный\0Без рамки\0В окне\0";
+		if (ImGui::Combo(u8"[Режим окна]", &sn->set.screen_mode_type, screen_modes_ui))
+			UpdateSettingsInUserLtx();
+		ImGui::PopItemWidth();
+
+		// Строка 2
+		ImGui::TableNextRow();
+		ImGui::TableSetColumnIndex(0);
+		ImGui::PushItemWidth(200);
+		const char* render_t = "DirectX 8\0DirectX 9\0DirectX 10\0DirectX 11\0";
+		if (ImGui::Combo(u8"[Рендер]", &sn->set.render_type, render_t))
+			UpdateSettingsInUserLtx();
+		ImGui::PopItemWidth();
+
+		ImGui::TableSetColumnIndex(1);
+		ImGui::PushItemWidth(200);
+		const char* shadow_map = "Shadow Map Size 1536\0Shadow Map Size 2048\0Shadow Map Size 2560\0Shadow Map Size 3072\0Shadow Map Size 4096\0";
+		ImGui::Combo(u8"[Размер Карты Теней]", &sn->set.shadow_map_type, shadow_map);
+		ImGui::PopItemWidth();
+
+		// Строка 3 (только для DX9)
+		if (sn->set.render_type == 1)
+		{
+			ImGui::TableNextRow();
+			ImGui::TableSetColumnIndex(0);
+			ImGui::PushItemWidth(200);
+			const char* dx9_modes = u8"R2a (Освещение объектов)\0R2 (Динамическое освещение)\0R2.5 (Полное динамическое)\0";
+			if (ImGui::Combo(u8"[Режим DX9]", &sn->set.dx9_render_mode, dx9_modes))
+				UpdateSettingsInUserLtx();
+			ImGui::PopItemWidth();
+		}
+
+		ImGui::EndTable();
+	}
 
 	ImGui::SeparatorText(u8"Дополнительные параметры запуска");
 	Menu_render_optimization();
@@ -48,46 +78,14 @@ Shadow Map Size 4096";
 	}*/
 
 	ImGui::SeparatorText(u8"Быстрые действия");
-	if (pMenu->AddStaticButton(u8"Открыть папку с лаунчером"))
+
+	if (pMenu->AddStaticButton(u8"Открыть папку с лаунчером", GetWindowSize().x / 2))
 	{
 		const char* edit = GetExePath().c_str();
 		ShellExecute(NULL, "explore", edit, NULL, NULL, SW_SHOWNORMAL);
 	};
 
-	ImGui::Separator();
-
-	if (pMenu->AddStaticButton(u8"Открыть папку с логами"))
-	{
-		// Получаем путь сразу в CP1251 (без конвертации в UTF-8)
-		std::string openlogsf = GetExePath() + "\\appdata\\logs";
-		//sn->con.AddLog("Путь к логам: %s",openlogsf.c_str());
-		// FolderExist должен ожидать CP1251 строку и проверять существование папки
-		if (fsm->FolderExist(openlogsf.c_str()))
-		{
-			// ShellExecuteA ожидает ANSI строку (CP1251 в русской Windows)
-			ShellExecuteA(NULL, "explore", openlogsf.c_str(), NULL, NULL, SW_SHOWNORMAL);
-		}
-		else
-		{
-			sn->con.AddLog("Папка с логами не найдена");
-		}
-	};
-
-	ImGui::Separator();
-
-	if (pMenu->AddStaticButton(u8"Открыть папку с сохранениями"))
-	{
-		std::string opensavesf = GetExePath() + "\\appdata\\savedgames";
-		if (fsm->FolderExist(opensavesf.c_str()))
-		{
-			ShellExecuteA(NULL, "explore", opensavesf.c_str(), NULL, NULL, SW_SHOWNORMAL);
-		}
-		else {
-			sn->con.AddLog("Папка с сохранениями не найдена");
-		}
-	};
-
-	ImGui::Separator();
+	ImGui::SameLine();
 
 	if (pMenu->AddStaticButton(u8"Открыть папку с конфигами лаунчера"))
 	{
@@ -127,6 +125,39 @@ Shadow Map Size 4096";
 		}
 	};
 
+
+	if (pMenu->AddStaticButton(u8"Открыть папку с логами", GetWindowSize().x / 2))
+	{
+		// Получаем путь сразу в CP1251 (без конвертации в UTF-8)
+		std::string openlogsf = GetExePath() + "\\appdata\\logs";
+		//sn->con.AddLog("Путь к логам: %s",openlogsf.c_str());
+		// FolderExist должен ожидать CP1251 строку и проверять существование папки
+		if (fsm->FolderExist(openlogsf.c_str()))
+		{
+			// ShellExecuteA ожидает ANSI строку (CP1251 в русской Windows)
+			ShellExecuteA(NULL, "explore", openlogsf.c_str(), NULL, NULL, SW_SHOWNORMAL);
+		}
+		else
+		{
+			sn->con.AddLog("Папка с логами не найдена");
+		}
+	};
+
+	ImGui::SameLine();
+
+	if (pMenu->AddStaticButton(u8"Открыть папку с сохранениями"))
+	{
+		std::string opensavesf = GetExePath() + "\\appdata\\savedgames";
+		if (fsm->FolderExist(opensavesf.c_str()))
+		{
+			ShellExecuteA(NULL, "explore", opensavesf.c_str(), NULL, NULL, SW_SHOWNORMAL);
+		}
+		else {
+			sn->con.AddLog("Папка с сохранениями не найдена");
+		}
+	};
+	
+
 	ImGui::Separator();
 	
 
@@ -141,6 +172,7 @@ Shadow Map Size 4096";
 		if (pMenu->AddStaticButton(u8"Восстановить стандартный user.ltx"))
 		{
 			RestoreUserltx();			
+			SyncSettingsFromUserLtx();
 		};
 		SameLine();
 		ImFuncs::FastDescr(u8"{FF0008} сбрасывает все настройки в игровом меню настроек");/// R G B A
@@ -186,7 +218,7 @@ Shadow Map Size 4096";
 			}
 		};
 		SameLine();
-		ImFuncs::FastDescr(u8"{FF0005} Очищает кэш шейдеров. (Удаляет в папке_с_игрой/appdata папку 'shaders_cache' ) [ используется в процессе устранения проблем с графикой ]");/// R G B A
+		ImFuncs::FastDescr(u8"{FF0005} Удаляет в папку 'shaders_cache' в пользовательской папке appdata (используется в процессе устранения проблем с графикой)");/// R G B A
 
 		ImGui::Separator();
 
