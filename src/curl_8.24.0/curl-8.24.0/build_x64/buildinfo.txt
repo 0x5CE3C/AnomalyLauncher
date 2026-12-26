@@ -1,0 +1,15 @@
+# This is a generated file.  Do not edit.
+buildinfo.configure.tool: cmake
+buildinfo.configure.command: C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe
+buildinfo.configure.version: 4.3.1-msvc1
+buildinfo.configure.args:
+buildinfo.configure.generator: Visual Studio 18 2026
+buildinfo.configure.make: C:/Program Files/Microsoft Visual Studio/18/Community/MSBuild/Current/Bin/amd64/MSBuild.exe
+buildinfo.host.cpu: AMD64
+buildinfo.host.os: Windows
+buildinfo.target.cpu: AMD64
+buildinfo.target.os: Windows
+buildinfo.target.flags: WIN32 MSVC-1952
+buildinfo.compiler: MSVC
+buildinfo.compiler.version: 19.52.37032.0
+buildinfo.sysroot: 

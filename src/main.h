@@ -9,9 +9,9 @@
 #include "mainincludes.h"
 
 #define PROJECT_FOLDER "AnomalyLauncher"
-#define LVER "0.1.7.4"
+#define LVER "0.1.7.5"
 #define AUTHOR " | ver -> "
-#define PROJECT_NAME "AnomalyLauncher Extended" AUTHOR LVER
+#define PROJECT_NAME "AnomalyLauncher Extended x64" AUTHOR LVER
 #define LOG_FILE "AnomalyLauncher.log"
 #define INI_FILE "AnomalyLauncher.ini"
 

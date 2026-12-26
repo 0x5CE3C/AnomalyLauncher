@@ -159,6 +159,8 @@ int APIENTRY WinMain(
 
 		//OnApplicationClose();
 
+		ShutdownAudioSystem();
+
 		// Логируем утечки памяти перед завершением		
 		memoryTracker.LogLeaks();		
 

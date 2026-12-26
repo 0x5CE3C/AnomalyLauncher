@@ -25,13 +25,13 @@ void Menu_render_radio()
 	{
 		ImGui::TextWithColors(u8"%s [Выключено]", safe_station.c_str());
 	}
-	else if (current_track == nullptr || current_track[0] == '\0')
+	else if (current_track.empty())
 	{
 		ImGui::TextWithColors(u8"%s [Подключение...]", safe_station.c_str());
 	}
 	else
 	{
-		std::string safe_track = EscapeSlashes(current_track);
+		std::string safe_track = EscapeSlashes(current_track.c_str());
 		ImGui::TextWithColors(u8"%s [%s]", safe_station.c_str(), safe_track.c_str());
 	}
 

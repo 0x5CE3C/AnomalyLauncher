@@ -1,0 +1,690 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{34D03D8F-5A3B-36B9-9640-255CD3D77691}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>curl-examples</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>D:\curl\curl-8.24.0\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>D:\curl\curl-8.24.0\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>D:\curl\curl-8.24.0\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>D:\curl\curl-8.24.0\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\curl\curl-8.24.0\docs\examples\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule D:/curl/curl-8.24.0/docs/examples/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SD:/curl/curl-8.24.0 -BD:/curl/curl-8.24.0/build_x64 --check-stamp-file D:/curl/curl-8.24.0/build_x64/docs/examples/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\curl\curl-8.24.0\build_x64\docs\examples\Makefile.inc.cmake;D:\curl\curl-8.24.0\docs\examples\Makefile.inc;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\curl\curl-8.24.0\build_x64\docs\examples\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule D:/curl/curl-8.24.0/docs/examples/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SD:/curl/curl-8.24.0 -BD:/curl/curl-8.24.0/build_x64 --check-stamp-file D:/curl/curl-8.24.0/build_x64/docs/examples/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\curl\curl-8.24.0\build_x64\docs\examples\Makefile.inc.cmake;D:\curl\curl-8.24.0\docs\examples\Makefile.inc;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\curl\curl-8.24.0\build_x64\docs\examples\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule D:/curl/curl-8.24.0/docs/examples/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SD:/curl/curl-8.24.0 -BD:/curl/curl-8.24.0/build_x64 --check-stamp-file D:/curl/curl-8.24.0/build_x64/docs/examples/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">D:\curl\curl-8.24.0\build_x64\docs\examples\Makefile.inc.cmake;D:\curl\curl-8.24.0\docs\examples\Makefile.inc;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">D:\curl\curl-8.24.0\build_x64\docs\examples\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule D:/curl/curl-8.24.0/docs/examples/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SD:/curl/curl-8.24.0 -BD:/curl/curl-8.24.0/build_x64 --check-stamp-file D:/curl/curl-8.24.0/build_x64/docs/examples/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">D:\curl\curl-8.24.0\build_x64\docs\examples\Makefile.inc.cmake;D:\curl\curl-8.24.0\docs\examples\Makefile.inc;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">D:\curl\curl-8.24.0\build_x64\docs\examples\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\ZERO_CHECK.vcxproj">
+      <Project>{887392F5-0D6B-3D64-877C-2AFF3F210D14}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-10-at-a-time.vcxproj">
+      <Project>{F66CF190-EDC0-3C6E-97FB-B8429F908351}</Project>
+      <Name>curl-example-10-at-a-time</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-address-scope.vcxproj">
+      <Project>{45A57874-6E93-30EE-B036-B4C2D83D3FF6}</Project>
+      <Name>curl-example-address-scope</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-altsvc.vcxproj">
+      <Project>{C16A52D8-C660-3FF9-B11B-E516E8BE8328}</Project>
+      <Name>curl-example-altsvc</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-anyauthput.vcxproj">
+      <Project>{4DB81FB0-6699-3257-A6E8-9D21D8A5DB31}</Project>
+      <Name>curl-example-anyauthput</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-aws-sigv4.vcxproj">
+      <Project>{1DE1F871-D1E2-399E-B999-97835F0829F5}</Project>
+      <Name>curl-example-aws-sigv4</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-block_ip.vcxproj">
+      <Project>{80591241-56D0-38A7-85D3-F75824ED34E5}</Project>
+      <Name>curl-example-block_ip</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-cainfo-blob.vcxproj">
+      <Project>{860FFDE0-66EA-3838-B229-2EB075BD8875}</Project>
+      <Name>curl-example-cainfo-blob</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-certinfo.vcxproj">
+      <Project>{6DEBA72C-8C74-3A9E-9410-B7EAA6E111BA}</Project>
+      <Name>curl-example-certinfo</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-chkspeed.vcxproj">
+      <Project>{0114F6C8-D6ED-3845-9009-62269280FDD6}</Project>
+      <Name>curl-example-chkspeed</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-clientcert-blob.vcxproj">
+      <Project>{352AF0FB-684D-3A94-B424-EC5C32936C17}</Project>
+      <Name>curl-example-clientcert-blob</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-conditional.vcxproj">
+      <Project>{48EE1707-AE15-39D2-B634-FDECD723B509}</Project>
+      <Name>curl-example-conditional</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-connect-to.vcxproj">
+      <Project>{B4362D1D-FB5A-3096-9DCA-464F560EA5BA}</Project>
+      <Name>curl-example-connect-to</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-cookie.vcxproj">
+      <Project>{79B48D0B-D634-38DD-A1CA-4DEA8B956A73}</Project>
+      <Name>curl-example-cookie</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-cookie_interface.vcxproj">
+      <Project>{4110B3D3-E19A-36A9-9E5B-AA9FD0FFDB9A}</Project>
+      <Name>curl-example-cookie_interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-cookiejar.vcxproj">
+      <Project>{23963C3E-65C5-3559-A4B3-CD48286471FD}</Project>
+      <Name>curl-example-cookiejar</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-debug.vcxproj">
+      <Project>{D4B4A420-1899-3AAF-9471-091EA45F3303}</Project>
+      <Name>curl-example-debug</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-default-scheme.vcxproj">
+      <Project>{8EE603A6-2B1E-3A8F-9348-02B70C6BD1F7}</Project>
+      <Name>curl-example-default-scheme</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-doh.vcxproj">
+      <Project>{DAF84D57-4302-3965-B125-312171710CB3}</Project>
+      <Name>curl-example-doh</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-externalsocket.vcxproj">
+      <Project>{4E25FAA8-3325-377E-93A8-D48C261AB08D}</Project>
+      <Name>curl-example-externalsocket</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-fileupload.vcxproj">
+      <Project>{56B2D8E9-BEFE-3EB2-9677-784B70E46003}</Project>
+      <Name>curl-example-fileupload</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-ftp-delete.vcxproj">
+      <Project>{6CEFCD81-2EEF-31A5-9B3E-FD265D812048}</Project>
+      <Name>curl-example-ftp-delete</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-ftp-listonly.vcxproj">
+      <Project>{ABCF4F17-AC64-36B3-A43F-7C6ABAA0D5FB}</Project>
+      <Name>curl-example-ftp-listonly</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-ftp-wildcard.vcxproj">
+      <Project>{91128E29-92AD-38BB-84CE-4BB846DDEE35}</Project>
+      <Name>curl-example-ftp-wildcard</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-ftpget.vcxproj">
+      <Project>{FBA5FDA8-6A81-3B7F-9E26-219437B5684E}</Project>
+      <Name>curl-example-ftpget</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-ftpgetinfo.vcxproj">
+      <Project>{94BC67AA-0944-3605-B552-AA54D0D9EB92}</Project>
+      <Name>curl-example-ftpgetinfo</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-ftpgetresp.vcxproj">
+      <Project>{2EBD797D-6961-3EBD-8256-F76A5A5E36B0}</Project>
+      <Name>curl-example-ftpgetresp</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-ftpsget.vcxproj">
+      <Project>{53E510F2-522B-3C65-BE3F-C586051EBD6B}</Project>
+      <Name>curl-example-ftpsget</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-ftpupload.vcxproj">
+      <Project>{99472E28-104F-33A9-A57F-9D5F75046B2F}</Project>
+      <Name>curl-example-ftpupload</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-ftpuploadfrommem.vcxproj">
+      <Project>{8111019F-0E88-30FE-ACB8-B975069E0719}</Project>
+      <Name>curl-example-ftpuploadfrommem</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-ftpuploadresume.vcxproj">
+      <Project>{BC6B16E7-ED50-3450-9E92-935E81719D98}</Project>
+      <Name>curl-example-ftpuploadresume</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-getinfo.vcxproj">
+      <Project>{02CB8F1B-D17D-3D14-A12E-DF833D9242C9}</Project>
+      <Name>curl-example-getinfo</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-getinmemory.vcxproj">
+      <Project>{9B5D694D-EFFE-30E5-B910-EB44A8CA0456}</Project>
+      <Name>curl-example-getinmemory</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-getredirect.vcxproj">
+      <Project>{7E1D4728-CC20-3812-8A45-DA999880726F}</Project>
+      <Name>curl-example-getredirect</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-getreferrer.vcxproj">
+      <Project>{A04280A1-CA3F-3381-B767-73F222B62AEB}</Project>
+      <Name>curl-example-getreferrer</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-headerapi.vcxproj">
+      <Project>{DE5D8FA9-F8AB-30DB-BFF7-3B5CA77A0E52}</Project>
+      <Name>curl-example-headerapi</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-hsts-preload.vcxproj">
+      <Project>{2930B902-3763-3B31-B79B-BE6AF2A99813}</Project>
+      <Name>curl-example-hsts-preload</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-http-options.vcxproj">
+      <Project>{09947103-455F-321D-B514-C804DD9A3EB0}</Project>
+      <Name>curl-example-http-options</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-http-post.vcxproj">
+      <Project>{0781F6C4-3EEC-3F4F-BCD3-923B43BD2D20}</Project>
+      <Name>curl-example-http-post</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-http2-download.vcxproj">
+      <Project>{38A26F31-06A1-3C2D-A72C-5181FF1F61C3}</Project>
+      <Name>curl-example-http2-download</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-http2-pushinmemory.vcxproj">
+      <Project>{0DC98455-DCC4-31C4-844A-C70335640457}</Project>
+      <Name>curl-example-http2-pushinmemory</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-http2-serverpush.vcxproj">
+      <Project>{3479661A-DB48-3FA6-8FD3-6226E6CD6B7F}</Project>
+      <Name>curl-example-http2-serverpush</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-http2-upload.vcxproj">
+      <Project>{D499D5A0-7244-3390-8641-06FEB4918F08}</Project>
+      <Name>curl-example-http2-upload</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-http3.vcxproj">
+      <Project>{390A65C7-A3F6-3323-BDCC-FE7AABD5762B}</Project>
+      <Name>curl-example-http3</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-http3-present.vcxproj">
+      <Project>{F8A2758C-927E-38BA-8FAB-FF102DA1D1CD}</Project>
+      <Name>curl-example-http3-present</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-httpcustomheader.vcxproj">
+      <Project>{6DC4CAC0-BB2F-3C51-B3AD-D6ADB6A39F69}</Project>
+      <Name>curl-example-httpcustomheader</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-httpput.vcxproj">
+      <Project>{CF6F9D7F-1A21-3AC0-80C1-EA02C26495CC}</Project>
+      <Name>curl-example-httpput</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-httpput-postfields.vcxproj">
+      <Project>{E823160E-5105-38AA-A464-3D920BF8BA87}</Project>
+      <Name>curl-example-httpput-postfields</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-https.vcxproj">
+      <Project>{A1619454-7971-3DF2-8C08-543AFF2E75C4}</Project>
+      <Name>curl-example-https</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-httpsig.vcxproj">
+      <Project>{FAB46348-E3D2-33F9-BE82-858A0CBE3E8F}</Project>
+      <Name>curl-example-httpsig</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-imap-append.vcxproj">
+      <Project>{72319DD3-CC8B-33A2-A0FB-84EFCD7B39DF}</Project>
+      <Name>curl-example-imap-append</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-imap-authzid.vcxproj">
+      <Project>{EB5F7674-50C0-3FFB-AD2E-39BBCD198231}</Project>
+      <Name>curl-example-imap-authzid</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-imap-copy.vcxproj">
+      <Project>{CF88046C-E1E8-3E91-8B37-291D05662D25}</Project>
+      <Name>curl-example-imap-copy</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-imap-create.vcxproj">
+      <Project>{019F55AC-6A90-3D3A-8E45-7309D2C37F32}</Project>
+      <Name>curl-example-imap-create</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-imap-delete.vcxproj">
+      <Project>{B3D08556-13F2-3458-9191-B406C3CD4E7D}</Project>
+      <Name>curl-example-imap-delete</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-imap-examine.vcxproj">
+      <Project>{3F696843-2A9C-392E-A345-96D2C188D412}</Project>
+      <Name>curl-example-imap-examine</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-imap-fetch.vcxproj">
+      <Project>{46F29629-4B4A-39CD-B196-D8600894CF56}</Project>
+      <Name>curl-example-imap-fetch</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-imap-list.vcxproj">
+      <Project>{6EEC6994-02D3-3421-8600-AD40984D3A3F}</Project>
+      <Name>curl-example-imap-list</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-imap-lsub.vcxproj">
+      <Project>{EB136FE8-97AA-3DC3-9D76-CA50982E07F2}</Project>
+      <Name>curl-example-imap-lsub</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-imap-multi.vcxproj">
+      <Project>{1AC4954E-FAF0-3010-BD06-EF1051402BC7}</Project>
+      <Name>curl-example-imap-multi</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-imap-noop.vcxproj">
+      <Project>{151023DE-75AA-394A-BA77-228D736DBC50}</Project>
+      <Name>curl-example-imap-noop</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-imap-search.vcxproj">
+      <Project>{23769EB8-96B1-3DFE-80D0-D82E969D2402}</Project>
+      <Name>curl-example-imap-search</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-imap-ssl.vcxproj">
+      <Project>{E8C71DD2-DC99-3272-8C46-EA091D98A929}</Project>
+      <Name>curl-example-imap-ssl</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-imap-store.vcxproj">
+      <Project>{6304225F-E3B4-37A1-9AF0-9879FADBE6F6}</Project>
+      <Name>curl-example-imap-store</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-imap-tls.vcxproj">
+      <Project>{1165AB9F-CFAD-38A0-B71C-B2E4AEEC818D}</Project>
+      <Name>curl-example-imap-tls</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-interface.vcxproj">
+      <Project>{E98E7A9C-9C5C-3B8D-B63B-8E343188C2D4}</Project>
+      <Name>curl-example-interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-ipv6.vcxproj">
+      <Project>{58057977-DD27-3CE6-B776-E5BEF97C93F9}</Project>
+      <Name>curl-example-ipv6</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-keepalive.vcxproj">
+      <Project>{E253DC38-6281-3862-B599-AEB3E1A845AA}</Project>
+      <Name>curl-example-keepalive</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-limit-rate.vcxproj">
+      <Project>{76178857-6B09-3C96-A7AD-328411FDD3CD}</Project>
+      <Name>curl-example-limit-rate</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-localport.vcxproj">
+      <Project>{C7FAF260-D61C-3667-A3DF-5781E2C0BA19}</Project>
+      <Name>curl-example-localport</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-log_failed_transfers.vcxproj">
+      <Project>{FB0588AA-3115-34F0-BA93-1BB6F15F4DE0}</Project>
+      <Name>curl-example-log_failed_transfers</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-maxconnects.vcxproj">
+      <Project>{7CAAC971-D81D-3B1A-98C5-19D65AE9EF97}</Project>
+      <Name>curl-example-maxconnects</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-multi-app.vcxproj">
+      <Project>{B944B3D6-9D3F-3AA2-B204-E5D53351FBBF}</Project>
+      <Name>curl-example-multi-app</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-multi-debugcallback.vcxproj">
+      <Project>{88BF5188-2709-3BF3-8771-6BCC858F8ECD}</Project>
+      <Name>curl-example-multi-debugcallback</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-multi-double.vcxproj">
+      <Project>{065AAF34-B297-3C74-9025-D385BA575EE7}</Project>
+      <Name>curl-example-multi-double</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-multi-formadd.vcxproj">
+      <Project>{3EFABD1E-6ACF-312C-9D06-9AF50CF9D230}</Project>
+      <Name>curl-example-multi-formadd</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-multi-legacy.vcxproj">
+      <Project>{8F2A7A8E-4C4D-338F-BAB0-A3E34DACD0A2}</Project>
+      <Name>curl-example-multi-legacy</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-multi-post.vcxproj">
+      <Project>{FC9BA3A1-AD78-3A97-81FE-0C23604A25F4}</Project>
+      <Name>curl-example-multi-post</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-multi-single.vcxproj">
+      <Project>{DAA281A7-9C2C-310B-8ED4-7D99E7653B1B}</Project>
+      <Name>curl-example-multi-single</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-nagle.vcxproj">
+      <Project>{E481BD3A-58CA-3FA2-B89D-E3B6915BB70F}</Project>
+      <Name>curl-example-nagle</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-netrc.vcxproj">
+      <Project>{DAB82EC0-844F-3CA5-AADF-ECC97865CF30}</Project>
+      <Name>curl-example-netrc</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-parseurl.vcxproj">
+      <Project>{C75232AE-58A5-3F48-B7A2-A3D0F473AAB3}</Project>
+      <Name>curl-example-parseurl</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-path-as-is.vcxproj">
+      <Project>{DC9994FE-ABE0-3BF6-BEA2-21B9F20DC439}</Project>
+      <Name>curl-example-path-as-is</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-persistent.vcxproj">
+      <Project>{1C05DF77-1F58-3C04-BEE8-A2BD46819B5D}</Project>
+      <Name>curl-example-persistent</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-pop3-authzid.vcxproj">
+      <Project>{7EF1CB9E-3E39-312A-A405-D08A160B0E66}</Project>
+      <Name>curl-example-pop3-authzid</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-pop3-dele.vcxproj">
+      <Project>{C3A7564C-1D76-362A-934C-133541F9D8AF}</Project>
+      <Name>curl-example-pop3-dele</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-pop3-list.vcxproj">
+      <Project>{E40855F3-107C-3CC1-B8E9-BFD9F47ED93B}</Project>
+      <Name>curl-example-pop3-list</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-pop3-multi.vcxproj">
+      <Project>{9CF1CBE8-BD8B-3B54-B2A0-11BBAB8E55E5}</Project>
+      <Name>curl-example-pop3-multi</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-pop3-noop.vcxproj">
+      <Project>{F28F96EF-86E6-3090-A6F9-DB4422F6BEE7}</Project>
+      <Name>curl-example-pop3-noop</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-pop3-retr.vcxproj">
+      <Project>{1BA80CE1-47E6-3475-8D65-313065C6CE8D}</Project>
+      <Name>curl-example-pop3-retr</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-pop3-ssl.vcxproj">
+      <Project>{B2F62D68-FD60-3116-85DC-A2EAE1122B9D}</Project>
+      <Name>curl-example-pop3-ssl</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-pop3-stat.vcxproj">
+      <Project>{5020CDCD-8589-304C-8DC4-5DA7B5F01EE6}</Project>
+      <Name>curl-example-pop3-stat</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-pop3-tls.vcxproj">
+      <Project>{CB58955D-40F0-3C05-AAF5-BE33EA4604E3}</Project>
+      <Name>curl-example-pop3-tls</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-pop3-top.vcxproj">
+      <Project>{5E4814BF-5658-35D5-A82E-3694C3A1DF65}</Project>
+      <Name>curl-example-pop3-top</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-pop3-uidl.vcxproj">
+      <Project>{50CE7FE1-8DD1-3301-9390-914EFF84BEFC}</Project>
+      <Name>curl-example-pop3-uidl</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-post-callback.vcxproj">
+      <Project>{D3D7CD79-B90C-36F5-BB47-4F642FB41831}</Project>
+      <Name>curl-example-post-callback</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-postinmemory.vcxproj">
+      <Project>{57CA624F-1AA2-3C1F-9AE6-CE7E147BDF0E}</Project>
+      <Name>curl-example-postinmemory</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-postit2.vcxproj">
+      <Project>{63D936B4-3014-3E7A-A859-00C8EC731ED2}</Project>
+      <Name>curl-example-postit2</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-postit2-formadd.vcxproj">
+      <Project>{0692A273-E443-35C6-80C7-1AA19E3C7D78}</Project>
+      <Name>curl-example-postit2-formadd</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-progressfunc.vcxproj">
+      <Project>{47BBECFB-D3AE-34CF-A827-39921EB5AC71}</Project>
+      <Name>curl-example-progressfunc</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-protofeats.vcxproj">
+      <Project>{E9CA7CE7-8970-334C-809B-72BD9A4BF61B}</Project>
+      <Name>curl-example-protofeats</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-range.vcxproj">
+      <Project>{BE43F6C4-8C29-3862-AC73-F4A93CB18BAB}</Project>
+      <Name>curl-example-range</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-resolve.vcxproj">
+      <Project>{1242CDC7-DB7E-3C1B-947F-8AA31DE396F3}</Project>
+      <Name>curl-example-resolve</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-rtsp-options.vcxproj">
+      <Project>{7FDE7590-0490-3B63-A695-C0FECE50D3A1}</Project>
+      <Name>curl-example-rtsp-options</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-sendrecv.vcxproj">
+      <Project>{2A61F224-6C1E-3A5A-9A1B-E632703A15B8}</Project>
+      <Name>curl-example-sendrecv</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-sepheaders.vcxproj">
+      <Project>{230A81C7-9D4E-345D-AE2C-B36C4C1DA683}</Project>
+      <Name>curl-example-sepheaders</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-sftpget.vcxproj">
+      <Project>{5D0D22AD-A9F9-37C7-911F-D38C87361CBA}</Project>
+      <Name>curl-example-sftpget</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-sftpuploadresume.vcxproj">
+      <Project>{026F4381-B7CE-3D82-BE2F-F388874FFCCC}</Project>
+      <Name>curl-example-sftpuploadresume</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-shared-connection-cache.vcxproj">
+      <Project>{DCF1996E-E75D-34F3-B2FE-A0F6D407E87B}</Project>
+      <Name>curl-example-shared-connection-cache</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-simple.vcxproj">
+      <Project>{8497B95A-35C9-3E70-9CFC-A747767CAA30}</Project>
+      <Name>curl-example-simple</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-simplepost.vcxproj">
+      <Project>{E10F96D1-A9FD-37E6-BD85-FB6C65C1570A}</Project>
+      <Name>curl-example-simplepost</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-simplessl.vcxproj">
+      <Project>{16667C61-1C2F-3092-874C-CBB0666BF0D7}</Project>
+      <Name>curl-example-simplessl</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-smtp-authzid.vcxproj">
+      <Project>{6582B315-6018-3DFA-9B7F-ACC57561DC55}</Project>
+      <Name>curl-example-smtp-authzid</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-smtp-expn.vcxproj">
+      <Project>{5ECCF78E-BF92-3B3F-BC12-BBA1013DF8C3}</Project>
+      <Name>curl-example-smtp-expn</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-smtp-mail.vcxproj">
+      <Project>{A3971E40-390B-3A5A-8591-5CCC38DE4E68}</Project>
+      <Name>curl-example-smtp-mail</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-smtp-mime.vcxproj">
+      <Project>{75E4F980-8738-3B98-9690-3049E2C22BBA}</Project>
+      <Name>curl-example-smtp-mime</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-smtp-multi.vcxproj">
+      <Project>{E0F33417-062E-3BDE-B1F0-28686A018252}</Project>
+      <Name>curl-example-smtp-multi</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-smtp-ssl.vcxproj">
+      <Project>{C212BB6F-9A8C-3265-9449-FEAC7771DC5B}</Project>
+      <Name>curl-example-smtp-ssl</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-smtp-tls.vcxproj">
+      <Project>{6064A6DB-BCEC-38BD-BD89-A89879267D75}</Project>
+      <Name>curl-example-smtp-tls</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-smtp-vrfy.vcxproj">
+      <Project>{65CE3A3E-D621-32A3-8595-B060940AF78D}</Project>
+      <Name>curl-example-smtp-vrfy</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-sslbackend.vcxproj">
+      <Project>{FBE0ECC8-5105-306A-AD8D-0909D1C666F6}</Project>
+      <Name>curl-example-sslbackend</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-synctime.vcxproj">
+      <Project>{E3E6C66A-4229-378E-9F70-7D2FE8986DCC}</Project>
+      <Name>curl-example-synctime</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-trailer.vcxproj">
+      <Project>{67CA1506-5D45-3B3C-92D5-E08F0B027954}</Project>
+      <Name>curl-example-trailer</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-unixsocket.vcxproj">
+      <Project>{18D4F339-C009-3AD2-BFA8-A89F874F0E35}</Project>
+      <Name>curl-example-unixsocket</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-url2file.vcxproj">
+      <Project>{103D1552-A05D-3720-B6A1-DCF1F4585EF6}</Project>
+      <Name>curl-example-url2file</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-urlapi.vcxproj">
+      <Project>{FDB876CE-FDDD-30FE-A53C-7F2E29970145}</Project>
+      <Name>curl-example-urlapi</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-websocket.vcxproj">
+      <Project>{16610936-8084-31F6-B494-B6A6506E371C}</Project>
+      <Name>curl-example-websocket</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-websocket-cb.vcxproj">
+      <Project>{61B0F748-4012-3B8C-ADD8-F5030969C265}</Project>
+      <Name>curl-example-websocket-cb</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\curl\curl-8.24.0\build_x64\docs\examples\curl-example-websocket-updown.vcxproj">
+      <Project>{053047AA-BD84-30EC-A275-DAA2D29D1BFC}</Project>
+      <Name>curl-example-websocket-updown</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

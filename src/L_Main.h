@@ -15,7 +15,7 @@ int check();
 
 void Save(const char* fmt, ...);
 
-extern char* current_track;
+extern std::string current_track;
 
 
 extern bool createlauncherfolder;
@@ -117,4 +117,3 @@ const struct stradio sradio[MAX_RADIO_STATIONS] =
 
 void radio_control();
 void radio_reconnect();
-extern char* current_track;

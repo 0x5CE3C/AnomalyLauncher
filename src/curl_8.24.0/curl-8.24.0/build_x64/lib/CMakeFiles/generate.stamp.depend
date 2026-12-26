@@ -1,0 +1,5 @@
+# CMake generation dependency list for this directory.
+D:/curl/curl-8.24.0/build_x64/lib/Makefile.inc.cmake
+D:/curl/curl-8.24.0/lib/CMakeLists.txt
+D:/curl/curl-8.24.0/lib/Makefile.inc
+D:/curl/curl-8.24.0/lib/curl_config-cmake.h.in

@@ -1,0 +1,1 @@
+D:\curl\curl-8.24.0\build_x64\lib\libcurl_object.dir\Release\libcurl_object.lib

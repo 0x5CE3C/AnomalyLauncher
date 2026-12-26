@@ -1,0 +1,10 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/curl/curl-8.24.0/build_x64/cmake_install.cmake",
+		"D:/curl/curl-8.24.0/build_x64/scripts/cmake_install.cmake",
+		"D:/curl/curl-8.24.0/build_x64/lib/cmake_install.cmake",
+		"D:/curl/curl-8.24.0/build_x64/docs/examples/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

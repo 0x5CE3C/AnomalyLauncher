@@ -53,10 +53,17 @@ void HttpClient::destroyInstance()
 
 bool HttpClient::init()
 {
-	if (curl_global_init(CURL_GLOBAL_ALL) != CURLE_OK)
-		return false;
+	//if (curl_global_init(CURL_GLOBAL_ALL) != CURLE_OK)
+		//return false;
 
-	return true;
+	//return true;
+
+	CURLcode res = curl_global_init(CURL_GLOBAL_ALL);
+	if (res != CURLE_OK) {
+		Log("[HttpClient]: КРИТИЧЕСКАЯ ОШИБКА curl_global_init (%d): %s", (int)res, curl_easy_strerror(res));
+		return false;
+	}
+	return true;	
 }
 
 
@@ -111,10 +118,19 @@ int HttpClient::HttpGet(const std::string& requestURL, const std::string& saveTo
 		}
 
 		if (ret == CURLE_OK) {
-			// Удаляем старый файл (если он был), переименовываем .part
-			remove(saveTo.c_str());
+			bool moved = false;
 
-			if (rename(finalPartPath.c_str(), saveTo.c_str()) == 0) {
+			// Перезаписываем целевой файл атомарно (без remove, чтобы не создавать DELETE_PENDING).
+			// Даём до 2 секунд, если соседний поток или антивирус читает файл прямо сейчас.
+			for (int waitIdx = 0; waitIdx < 20; ++waitIdx) {
+				if (MoveFileExA(finalPartPath.c_str(), saveTo.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
+					moved = true;
+					break;
+				}
+				Sleep(100);
+			}
+
+			if (moved) {
 				filename_download = saveTo;
 				isDownloading = false;
 				progress_ = 100.0f;
@@ -123,7 +139,9 @@ int HttpClient::HttpGet(const std::string& requestURL, const std::string& saveTo
 				return CURLE_OK;
 			}
 			else {
-				Log("[HttpClient]: Не удалось переименовать файл. Повторяем...");
+				Log("[HttpClient]: Не удалось заменить файл (код WinAPI: %lu). Повторяем...", GetLastError());
+				// Удаляем .part, чтобы на следующей попытке не словить HTTP 416 на уже полном файле
+				remove(finalPartPath.c_str());
 				lastError = HTTP_REQUEST_ERROR;
 			}
 		}
@@ -153,7 +171,7 @@ int HttpClient::HttpGet(const std::string& requestURL, const std::string& saveTo
 
 
 
-curl_off_t HttpClient::getRemoteFileSize(const std::string& url)
+/*curl_off_t HttpClient::getRemoteFileSize(const std::string& url)
 {
 	CURL* easy_handle = curl_easy_init();
 	if (!easy_handle) return -1;
@@ -173,7 +191,33 @@ curl_off_t HttpClient::getRemoteFileSize(const std::string& url)
 		return -1;
 	}
 	return contentLength;
+}*/
+
+curl_off_t HttpClient::getRemoteFileSize(const std::string& url)
+{
+	CURL* easy_handle = curl_easy_init();
+	if (!easy_handle) return -1;
+
+	curl_easy_setopt(easy_handle, CURLOPT_URL, url.c_str());
+	curl_easy_setopt(easy_handle, CURLOPT_NOBODY, 1L);
+	curl_easy_setopt(easy_handle, CURLOPT_FOLLOWLOCATION, 1L);
+	curl_easy_setopt(easy_handle, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36");
+	curl_easy_setopt(easy_handle, CURLOPT_TIMEOUT, 10L);
+	curl_easy_setopt(easy_handle, CURLOPT_SSL_VERIFYPEER, 0L);
+	curl_easy_setopt(easy_handle, CURLOPT_SSL_VERIFYHOST, 0L);
+
+	CURLcode res = curl_easy_perform(easy_handle);
+
+	curl_off_t contentLength = -1;
+	if (res == CURLE_OK) {
+		curl_easy_getinfo(easy_handle, CURLINFO_CONTENT_LENGTH_DOWNLOAD_T, &contentLength);
+	}
+
+	curl_easy_cleanup(easy_handle);
+
+	return (contentLength >= 0) ? contentLength : -1;
 }
+
 
 
 
@@ -512,13 +556,13 @@ int HttpClient::performSingleDownloadAttempt(
 	curl_easy_getinfo(easy_handle, CURLINFO_RESPONSE_CODE, &httpCode);
 
 	curl_off_t contentLength = -1;
-	int hasContentLength = curl_easy_getinfo(easy_handle, CURLINFO_CONTENT_LENGTH_DOWNLOAD, &contentLength);
+	int hasContentLength = curl_easy_getinfo(easy_handle, CURLINFO_CONTENT_LENGTH_DOWNLOAD_T, &contentLength);
 	if (hasContentLength != CURLE_OK || contentLength < 0) {
 		contentLength = -1;
 	}
 
 	curl_off_t dlNow = 0;
-	curl_easy_getinfo(easy_handle, CURLINFO_SIZE_DOWNLOAD, &dlNow);
+	curl_easy_getinfo(easy_handle, CURLINFO_SIZE_DOWNLOAD_T, &dlNow);
 
 	// === ВАЖНО: объявляем totalDownloaded ЗДЕСЬ, чтобы он был виден во всём коде ===
 	curl_off_t totalDownloaded = localSize + dlNow;
@@ -548,6 +592,11 @@ int HttpClient::performSingleDownloadAttempt(
 
 	// Обработка ошибок cURL (сеть, таймаут и т.п.)
 	if (ret != CURLE_OK) {
+		//Debug init cURL
+		Log("[HttpClient]: Ошибка cURL (%d): %s", (int)ret, curl_easy_strerror(ret));
+		sn->con.AddLog("[HttpClient]: Ошибка cURL (%d): %s", (int)ret, curl_easy_strerror(ret));
+
+
 		if (ret == CURLE_OPERATION_TIMEDOUT ||
 			ret == CURLE_COULDNT_CONNECT ||
 			ret == CURLE_HTTP_RETURNED_ERROR) {

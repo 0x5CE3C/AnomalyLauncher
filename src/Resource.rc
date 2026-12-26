@@ -65,6 +65,24 @@ IDR_EXTRACTOR1          EXTRACTOR               "E:\\AnomalyPZ\\AnomalyLauncher\
 
 /////////////////////////////////////////////////////////////////////////////
 //
+// MUSIC
+//
+
+IDR_MP3_FILE_DOWNLOADING MUSIC                   "be_menu_file_downloading.mp3"
+
+IDR_MP3_LOG_MESSAGE     MUSIC                   "be_menu_log_message.mp3"
+
+IDR_MP3_ITEM_NAV        MUSIC                   "be_menu_main_item_nav.mp3"
+
+IDR_MP3_NAV             MUSIC                   "be_menu_nav.mp3"
+
+IDR_MP3_SELECT          MUSIC                   "be_menu_select.mp3"
+
+IDR_MP3_MAIN_THEME      MUSIC                   "be_theme.mp3"
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
 // BASS_DLL
 //
 
@@ -73,22 +91,14 @@ IDR_BASS_DLL2           BASS_DLL                "bass.dll"
 
 /////////////////////////////////////////////////////////////////////////////
 //
-// MUSIC
+// BASS_PLUGIN
 //
 
-IDR_MP3_FILE_DOWNLOADING        MUSIC                   "be_menu_file_downloading.mp3"
+IDR_BASS_PLUGIN1        BASS_PLUGIN             "bass_aac.dll"
 
-IDR_MP3_LOG_MESSAGE             MUSIC                   "be_menu_log_message.mp3"
+IDR_BASS_PLUGIN2        BASS_PLUGIN             "bass_ssl.dll"
 
-IDR_MP3_ITEM_NAV                MUSIC                   "be_menu_main_item_nav.mp3"
-
-IDR_MP3_NAV                     MUSIC                   "be_menu_nav.mp3"
-
-IDR_MP3_SELECT                  MUSIC                   "be_menu_select.mp3"
-
-IDR_MP3_MAIN_THEME              MUSIC                   "be_theme.mp3"
-
-
+IDR_BASS_PLUGIN3        BASS_PLUGIN             "basshls.dll"
 
 #endif    // Русский (Россия) resources
 /////////////////////////////////////////////////////////////////////////////

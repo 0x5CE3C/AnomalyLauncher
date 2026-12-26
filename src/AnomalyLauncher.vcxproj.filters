@@ -534,6 +534,15 @@
     <None Include="bass.dll">
       <Filter>Engine\Resources</Filter>
     </None>
+    <None Include="bass_aac.dll">
+      <Filter>Engine\Resources</Filter>
+    </None>
+    <None Include="bass_ssl.dll">
+      <Filter>Engine\Resources</Filter>
+    </None>
+    <None Include="basshls.dll">
+      <Filter>Engine\Resources</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Media Include="be_menu_file_downloading.mp3">

@@ -135,6 +135,9 @@ bool FileListGenerator::generate(const char* outPath) {
                     if (entry.is_regular_file()) {
                         if (path.filename().string() == "AnomalyLauncher.exe" ||
                             path.filename().string() == "bass.dll" ||
+                            path.filename().string() == "bass_aac.dll" ||
+                            path.filename().string() == "bass_ssl.dll" ||
+                            path.filename().string() == "basshls.dll" ||
                             path.filename().string() == "7za.exe") {
                             continue;
                         }
@@ -313,6 +316,9 @@ bool FileListGenerator::generate(const char* outPath) {
                     if (entry.is_regular_file()) {
                         if (path.filename().string() == "AnomalyLauncher.exe" ||
                             path.filename().string() == "bass.dll" ||
+                            path.filename().string() == "bass_aac.dll" ||
+                            path.filename().string() == "bass_ssl.dll" ||
+                            path.filename().string() == "basshls.dll" ||
                             path.filename().string() == "7za.exe") {
                             continue;
                         }

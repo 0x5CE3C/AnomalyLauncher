@@ -1,0 +1,397 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\10-at-a-time.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\address-scope.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\altsvc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\anyauthput.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\aws-sigv4.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\block_ip.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\cainfo-blob.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\certinfo.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\chkspeed.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\clientcert-blob.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\conditional.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\connect-to.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\cookie.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\cookiejar.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\cookie_interface.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\debug.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\default-scheme.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\doh.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\externalsocket.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\fileupload.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\ftp-delete.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\ftp-listonly.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\ftp-wildcard.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\ftpget.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\ftpgetinfo.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\ftpgetresp.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\ftpsget.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\ftpupload.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\ftpuploadfrommem.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\ftpuploadresume.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\getinfo.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\getinmemory.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\getredirect.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\getreferrer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\headerapi.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\hsts-preload.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\http-options.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\http-post.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\http2-download.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\http2-pushinmemory.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\http2-serverpush.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\http2-upload.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\http3.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\http3-present.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\httpcustomheader.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\httpput.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\httpput-postfields.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\https.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\httpsig.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\imap-append.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\imap-authzid.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\imap-copy.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\imap-create.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\imap-delete.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\imap-examine.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\imap-fetch.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\imap-list.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\imap-lsub.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\imap-multi.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\imap-noop.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\imap-search.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\imap-ssl.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\imap-store.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\imap-tls.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\interface.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\ipv6.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\keepalive.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\limit-rate.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\localport.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\log_failed_transfers.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\maxconnects.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\multi-app.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\multi-debugcallback.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\multi-double.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\multi-formadd.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\multi-legacy.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\multi-post.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\multi-single.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\nagle.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\netrc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\parseurl.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\path-as-is.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\persistent.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\pop3-authzid.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\pop3-dele.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\pop3-list.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\pop3-multi.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\pop3-noop.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\pop3-retr.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\pop3-ssl.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\pop3-stat.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\pop3-tls.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\pop3-top.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\pop3-uidl.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\post-callback.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\postinmemory.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\postit2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\postit2-formadd.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\progressfunc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\protofeats.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\range.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\resolve.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\rtsp-options.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\sendrecv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\sepheaders.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\sftpget.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\sftpuploadresume.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\shared-connection-cache.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\simple.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\simplepost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\simplessl.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\smtp-authzid.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\smtp-expn.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\smtp-mail.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\smtp-mime.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\smtp-multi.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\smtp-ssl.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\smtp-tls.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\smtp-vrfy.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\sslbackend.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\synctime.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\trailer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\unixsocket.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\url2file.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\urlapi.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\websocket.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\websocket-cb.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\curl\curl-8.24.0\docs\examples\websocket-updown.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\curl\curl-8.24.0\docs\examples\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{BC82FA19-E811-3BBE-93F4-AA468059045F}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

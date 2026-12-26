@@ -187,7 +187,7 @@ void Menu_render_modules()
 			}
 			else
 			{
-				if (pMenu->AddStaticButton(u8"Проверить целостность файлов"))
+				if (pMenu->AddStaticButton(u8"Проверить целостность файлов  "))
 				{
 					scanner_be_enable = true;
 					auto thw = ThreadWrapper::create();

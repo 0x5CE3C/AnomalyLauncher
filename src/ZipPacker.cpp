@@ -97,7 +97,13 @@ void PackAnomalyTaskHandler(float* outProgress) {
             std::string fname = path.filename().string();
 
             // Игнорируем лаунчер-файлы
-            if (fname == "AnomalyLauncher.exe" || fname == "bass.dll" || fname == "7za.exe") continue;
+            if (fname == "AnomalyLauncher.exe" ||
+                fname == "bass.dll" ||
+                fname == "7za.exe" ||
+                fname == "bass_aac.dll" ||
+                fname == "bass_ssl.dll" || 
+                fname == "basshls.dll") 
+                continue;
 
             // Защита от .zip.zip: если файл уже .zip — не архивируем его
             if (isZipExtension(fname)) continue;
@@ -139,10 +145,17 @@ void PackAnomalyTaskHandler(float* outProgress) {
             if (!fsm->is_file(fullPathC)) continue;
 
             // Игнорируем лаунчер-файлы
-            if (fname == "AnomalyLauncher.exe" || fname == "bass.dll" || fname == "7za.exe") {
+            if (fname == "AnomalyLauncher.exe" ||
+                fname == "bass.dll" ||
+                fname == "7za.exe" ||
+                fname == "bass_aac.dll" ||
+                fname == "bass_ssl.dll" ||
+                fname == "basshls.dll")
+            {
                 processedItems++;
                 continue;
             }
+                
 
             // Защита от .zip.zip
             if (isZipExtension(fname)) {
@@ -286,8 +299,14 @@ void PackMo2ModsTaskHandler(float* outProgress) {
 
             std::string fname = path.filename().string();
 
-            if (fname == "AnomalyLauncher.exe" || fname == "bass.dll" || fname == "7za.exe")
+            if (fname == "AnomalyLauncher.exe" ||
+                fname == "bass.dll" ||
+                fname == "7za.exe" ||
+                fname == "bass_aac.dll" ||
+                fname == "bass_ssl.dll" ||
+                fname == "basshls.dll")            
                 continue;
+            
 
             auto len = fname.size();
             bool isExistingZip = false;
@@ -349,8 +368,15 @@ void PackMo2ModsTaskHandler(float* outProgress) {
                 continue;
             }
 
-            if (fname == "AnomalyLauncher.exe" || fname == "bass.dll" || fname == "7za.exe") {
-                processedItems++; continue;
+            if (fname == "AnomalyLauncher.exe" ||
+                fname == "bass.dll" ||
+                fname == "7za.exe" ||
+                fname == "bass_aac.dll" ||
+                fname == "bass_ssl.dll" ||
+                fname == "basshls.dll")
+            {
+                processedItems++;
+                continue;
             }
 
             auto len = fname.size();
@@ -465,8 +491,16 @@ void PackMo2TopTaskHandler(float* outProgress) {
             std::string fname = path.filename().string();
 
             // 2. Исключаем запрещенные имена
-            if (fname == "mods" || fname == "AnomalyLauncher.exe" ||
-                fname == "bass.dll" || fname == "7za.exe") continue;
+            if (fname == "mods" ||
+                fname == "AnomalyLauncher.exe" ||
+                fname == "bass.dll" ||
+                fname == "7za.exe" ||
+                fname == "bass_aac.dll" ||
+                fname == "bass_ssl.dll" ||
+                fname == "basshls.dll") 
+                continue;
+
+
 
             // 3. Исключаем уже существующие ZIP-архивы (чтобы не создавать dlls.zip внутри dlls.zip)
             auto len = fname.size();
@@ -525,11 +559,19 @@ void PackMo2TopTaskHandler(float* outProgress) {
             std::string fname = path.filename().string();
 
             // Повторяем проверки (можно вынести в отдельную функцию-предикат)
-            if (fname == "mods" || fname == "AnomalyLauncher.exe" ||
-                fname == "bass.dll" || fname == "7za.exe") {
+            if (fname == "mods" ||
+                fname == "AnomalyLauncher.exe" ||
+                fname == "bass.dll" ||
+                fname == "7za.exe" ||
+                fname == "bass_aac.dll" ||
+                fname == "bass_ssl.dll" ||
+                fname == "basshls.dll")
+            {
                 processedItems++;
                 continue;
             }
+                
+
 
             auto len = fname.size();
             bool isZip = (len >= 4 &&

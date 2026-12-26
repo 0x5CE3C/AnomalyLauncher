@@ -6,7 +6,22 @@ using namespace ImFuncs;
 
 void enable_directplay()
 {
-	exec("dism /online /Enable-Feature /FeatureName:DirectPlay /All");
+	// Защита от повторного запуска, если DISM уже работает
+	if (directPlayEnabling.exchange(true))
+		return;
+
+	sn->con.AddLog("[Система]:{FFFF00} Включение компонента DirectPlay, ожидайте...");
+
+	// Флаг /NoRestart обязателен, чтобы DISM не ждал ответа [Y/N] в скрытом окне
+	exec("dism /Online /Enable-Feature /FeatureName:DirectPlay /All /NoRestart");
+
+	sn->con.AddLog("[Система]:{00BB00} Операция DISM завершена. Обновление статуса...");
+
+	// Сбрасываем флаг, чтобы CheckDirectPlayStatus() реально перепроверил статус через WMI
+	directPlayChecked = false;
+	CheckDirectPlayStatus();
+
+	directPlayEnabling.store(false);
 }
 
 struct CurlError {
@@ -239,36 +254,48 @@ TextWithColors(u8"//3)Так же загружаем его на хостинг 
 	{		
 		ImGui::BeginGroup();
 		{
-			if(IsAppRunningAsAdminMode() == true)
+			// Автоматически запускаем фоновую проверку при первом отображении блока
+			if (!directPlayChecked && !directPlayChecking.load(std::memory_order_acquire))
 			{
-				HelpDescr(u8"{FF0000}Сложная операция, для обновления статуса перезагрузите лаунчер");
-				ImGui::SameLine();
-				ImGui::Text(u8"статус DirectPlay: ");
-				ImGui::SameLine();
-				if (!directPlayChecked) {
-					ImGui::TextDisabled("Проверка...");
-				}
-				else if (directPlayEnabled) {
-					ImGui::TextColored(ImVec4(0.0f, 1.0f, 0.0f, 1.0f), u8"Включен");
-				}
-				else {
-					ImGui::TextColored(ImVec4(1.0f, 0.5f, 0.0f, 1.0f), u8"Отключен");
-				}
+				CheckDirectPlayStatus();
+			}
 
-				if (!directPlayEnabled)
+			ImGui::Text(u8"Статус DirectPlay: ");
+			ImGui::SameLine();
+
+			if (!directPlayChecked)
+			{
+				ImGui::TextDisabled(u8"Проверка...");
+			}
+			else if (directPlayEnabled)
+			{
+				ImGui::TextColored(ImVec4(0.0f, 1.0f, 0.0f, 1.0f), u8"Включен");
+			}
+			else
+			{
+				ImGui::TextColored(ImVec4(1.0f, 0.5f, 0.0f, 1.0f), u8"Отключен");
+			}
+
+			if (directPlayChecked && !directPlayEnabled)
+			{
+				if (IsAppRunningAsAdminMode())
 				{
-					if (pMenu->AddStaticButton(u8"Включить DirectPlay"))
+					if (directPlayEnabling.load())
+					{
+						ImGui::TextColored(ImVec4(1.0f, 1.0f, 0.0f, 1.0f), u8"Установка DirectPlay, пожалуйста подождите...");
+					}
+					else if (pMenu->AddCompactButton(u8"Включить DirectPlay"))
 					{
 						sn->currentTab = TabId::CONSOLE;
 						auto thw = ThreadWrapper::create();
 						thw->beginThread(enable_directplay);
 						thw->detachAll();
 					}
-				}	
-			}
-			else
-			{
-				ImGui::TextWrapped(u8"Для разблокировки дополнительных функций перезапустите лаунчер от имени администратора");
+				}
+				else
+				{
+					ImGui::TextWrapped(u8"Для включения DirectPlay перезапустите лаунчер от имени администратора.");
+				}
 			}
 		}
 		ImGui::EndGroup();

@@ -91,3 +91,6 @@ _ACRTIMP _CRTALLOCATOR char* __cdecl my_strdup(_In_opt_z_ char const* s);
 
 //Запаковщик в zip
 #include "ZipPacker.h"
+
+
+extern HSTREAM g_hRadioStream;

@@ -1,0 +1,706 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Solution>
+	<Configurations>
+		<BuildType Name="Debug"/>
+		<BuildType Name="Release"/>
+		<BuildType Name="MinSizeRel"/>
+		<BuildType Name="RelWithDebInfo"/>
+		<Platform Name="x64"/>
+	</Configurations>
+	<Project Path="ALL_BUILD.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="bcca0f62-7a28-3096-b6b0-32bbee1ba623" DefaultStartup="true">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_object.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="INSTALL.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="9f7f71dd-4de7-353a-b0fe-71b087ebe484">
+		<BuildDependency Project="ALL_BUILD.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="PACKAGE.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e2220679-eb9f-3de4-940c-eaa1ab4cc881">
+		<BuildDependency Project="ALL_BUILD.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="ZERO_CHECK.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="887392f5-0d6b-3d64-877c-2aff3f210d14"/>
+	<Project Path="docs/examples/curl-example-10-at-a-time.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="f66cf190-edc0-3c6e-97fb-b8429f908351">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-address-scope.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="45a57874-6e93-30ee-b036-b4c2d83d3ff6">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-all.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="dc101f8d-1ab4-333d-aae3-124458c0378c">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-altsvc.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="c16a52d8-c660-3ff9-b11b-e516e8be8328">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-anyauthput.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="4db81fb0-6699-3257-a6e8-9d21d8a5db31">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-aws-sigv4.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="1de1f871-d1e2-399e-b999-97835f0829f5">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-block_ip.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="80591241-56d0-38a7-85d3-f75824ed34e5">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-cainfo-blob.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="860ffde0-66ea-3838-b229-2eb075bd8875">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-certinfo.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="6deba72c-8c74-3a9e-9410-b7eaa6e111ba">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-chkspeed.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="0114f6c8-d6ed-3845-9009-62269280fdd6">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-clientcert-blob.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="352af0fb-684d-3a94-b424-ec5c32936c17">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-conditional.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="48ee1707-ae15-39d2-b634-fdecd723b509">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-connect-to.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="b4362d1d-fb5a-3096-9dca-464f560ea5ba">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-cookie.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="79b48d0b-d634-38dd-a1ca-4dea8b956a73">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-cookie_interface.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="4110b3d3-e19a-36a9-9e5b-aa9fd0ffdb9a">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-cookiejar.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="23963c3e-65c5-3559-a4b3-cd48286471fd">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-debug.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="d4b4a420-1899-3aaf-9471-091ea45f3303">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-default-scheme.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="8ee603a6-2b1e-3a8f-9348-02b70c6bd1f7">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-doh.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="daf84d57-4302-3965-b125-312171710cb3">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-externalsocket.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="4e25faa8-3325-377e-93a8-d48c261ab08d">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-fileupload.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="56b2d8e9-befe-3eb2-9677-784b70e46003">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-ftp-delete.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="6cefcd81-2eef-31a5-9b3e-fd265d812048">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-ftp-listonly.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="abcf4f17-ac64-36b3-a43f-7c6abaa0d5fb">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-ftp-wildcard.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="91128e29-92ad-38bb-84ce-4bb846ddee35">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-ftpget.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="fba5fda8-6a81-3b7f-9e26-219437b5684e">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-ftpgetinfo.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="94bc67aa-0944-3605-b552-aa54d0d9eb92">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-ftpgetresp.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="2ebd797d-6961-3ebd-8256-f76a5a5e36b0">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-ftpsget.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="53e510f2-522b-3c65-be3f-c586051ebd6b">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-ftpupload.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="99472e28-104f-33a9-a57f-9d5f75046b2f">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-ftpuploadfrommem.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="8111019f-0e88-30fe-acb8-b975069e0719">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-ftpuploadresume.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="bc6b16e7-ed50-3450-9e92-935e81719d98">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-getinfo.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="02cb8f1b-d17d-3d14-a12e-df833d9242c9">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-getinmemory.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="9b5d694d-effe-30e5-b910-eb44a8ca0456">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-getredirect.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="7e1d4728-cc20-3812-8a45-da999880726f">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-getreferrer.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="a04280a1-ca3f-3381-b767-73f222b62aeb">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-headerapi.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="de5d8fa9-f8ab-30db-bff7-3b5ca77a0e52">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-hsts-preload.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="2930b902-3763-3b31-b79b-be6af2a99813">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-http-options.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="09947103-455f-321d-b514-c804dd9a3eb0">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-http-post.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="0781f6c4-3eec-3f4f-bcd3-923b43bd2d20">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-http2-download.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="38a26f31-06a1-3c2d-a72c-5181ff1f61c3">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-http2-pushinmemory.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="0dc98455-dcc4-31c4-844a-c70335640457">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-http2-serverpush.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="3479661a-db48-3fa6-8fd3-6226e6cd6b7f">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-http2-upload.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="d499d5a0-7244-3390-8641-06feb4918f08">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-http3.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="390a65c7-a3f6-3323-bdcc-fe7aabd5762b">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-http3-present.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="f8a2758c-927e-38ba-8fab-ff102da1d1cd">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-httpcustomheader.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="6dc4cac0-bb2f-3c51-b3ad-d6adb6a39f69">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-httpput.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="cf6f9d7f-1a21-3ac0-80c1-ea02c26495cc">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-httpput-postfields.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e823160e-5105-38aa-a464-3d920bf8ba87">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-https.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="a1619454-7971-3df2-8c08-543aff2e75c4">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-httpsig.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="fab46348-e3d2-33f9-be82-858a0cbe3e8f">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-imap-append.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="72319dd3-cc8b-33a2-a0fb-84efcd7b39df">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-imap-authzid.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="eb5f7674-50c0-3ffb-ad2e-39bbcd198231">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-imap-copy.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="cf88046c-e1e8-3e91-8b37-291d05662d25">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-imap-create.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="019f55ac-6a90-3d3a-8e45-7309d2c37f32">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-imap-delete.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="b3d08556-13f2-3458-9191-b406c3cd4e7d">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-imap-examine.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="3f696843-2a9c-392e-a345-96d2c188d412">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-imap-fetch.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="46f29629-4b4a-39cd-b196-d8600894cf56">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-imap-list.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="6eec6994-02d3-3421-8600-ad40984d3a3f">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-imap-lsub.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="eb136fe8-97aa-3dc3-9d76-ca50982e07f2">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-imap-multi.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="1ac4954e-faf0-3010-bd06-ef1051402bc7">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-imap-noop.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="151023de-75aa-394a-ba77-228d736dbc50">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-imap-search.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="23769eb8-96b1-3dfe-80d0-d82e969d2402">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-imap-ssl.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e8c71dd2-dc99-3272-8c46-ea091d98a929">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-imap-store.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="6304225f-e3b4-37a1-9af0-9879fadbe6f6">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-imap-tls.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="1165ab9f-cfad-38a0-b71c-b2e4aeec818d">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-interface.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e98e7a9c-9c5c-3b8d-b63b-8e343188c2d4">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-ipv6.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="58057977-dd27-3ce6-b776-e5bef97c93f9">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-keepalive.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e253dc38-6281-3862-b599-aeb3e1a845aa">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-limit-rate.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="76178857-6b09-3c96-a7ad-328411fdd3cd">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-localport.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="c7faf260-d61c-3667-a3df-5781e2c0ba19">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-log_failed_transfers.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="fb0588aa-3115-34f0-ba93-1bb6f15f4de0">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-maxconnects.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="7caac971-d81d-3b1a-98c5-19d65ae9ef97">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-multi-app.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="b944b3d6-9d3f-3aa2-b204-e5d53351fbbf">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-multi-debugcallback.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="88bf5188-2709-3bf3-8771-6bcc858f8ecd">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-multi-double.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="065aaf34-b297-3c74-9025-d385ba575ee7">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-multi-formadd.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="3efabd1e-6acf-312c-9d06-9af50cf9d230">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-multi-legacy.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="8f2a7a8e-4c4d-338f-bab0-a3e34dacd0a2">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-multi-post.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="fc9ba3a1-ad78-3a97-81fe-0c23604a25f4">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-multi-single.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="daa281a7-9c2c-310b-8ed4-7d99e7653b1b">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-nagle.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e481bd3a-58ca-3fa2-b89d-e3b6915bb70f">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-netrc.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="dab82ec0-844f-3ca5-aadf-ecc97865cf30">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-parseurl.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="c75232ae-58a5-3f48-b7a2-a3d0f473aab3">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-path-as-is.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="dc9994fe-abe0-3bf6-bea2-21b9f20dc439">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-persistent.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="1c05df77-1f58-3c04-bee8-a2bd46819b5d">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-pop3-authzid.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="7ef1cb9e-3e39-312a-a405-d08a160b0e66">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-pop3-dele.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="c3a7564c-1d76-362a-934c-133541f9d8af">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-pop3-list.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e40855f3-107c-3cc1-b8e9-bfd9f47ed93b">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-pop3-multi.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="9cf1cbe8-bd8b-3b54-b2a0-11bbab8e55e5">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-pop3-noop.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="f28f96ef-86e6-3090-a6f9-db4422f6bee7">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-pop3-retr.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="1ba80ce1-47e6-3475-8d65-313065c6ce8d">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-pop3-ssl.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="b2f62d68-fd60-3116-85dc-a2eae1122b9d">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-pop3-stat.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="5020cdcd-8589-304c-8dc4-5da7b5f01ee6">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-pop3-tls.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="cb58955d-40f0-3c05-aaf5-be33ea4604e3">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-pop3-top.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="5e4814bf-5658-35d5-a82e-3694c3a1df65">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-pop3-uidl.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="50ce7fe1-8dd1-3301-9390-914eff84befc">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-post-callback.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="d3d7cd79-b90c-36f5-bb47-4f642fb41831">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-postinmemory.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="57ca624f-1aa2-3c1f-9ae6-ce7e147bdf0e">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-postit2.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="63d936b4-3014-3e7a-a859-00c8ec731ed2">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-postit2-formadd.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="0692a273-e443-35c6-80c7-1aa19e3c7d78">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-progressfunc.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="47bbecfb-d3ae-34cf-a827-39921eb5ac71">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-protofeats.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e9ca7ce7-8970-334c-809b-72bd9a4bf61b">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-range.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="be43f6c4-8c29-3862-ac73-f4a93cb18bab">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-resolve.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="1242cdc7-db7e-3c1b-947f-8aa31de396f3">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-rtsp-options.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="7fde7590-0490-3b63-a695-c0fece50d3a1">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-sendrecv.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="2a61f224-6c1e-3a5a-9a1b-e632703a15b8">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-sepheaders.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="230a81c7-9d4e-345d-ae2c-b36c4c1da683">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-sftpget.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="5d0d22ad-a9f9-37c7-911f-d38c87361cba">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-sftpuploadresume.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="026f4381-b7ce-3d82-be2f-f388874ffccc">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-shared-connection-cache.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="dcf1996e-e75d-34f3-b2fe-a0f6d407e87b">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-simple.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="8497b95a-35c9-3e70-9cfc-a747767caa30">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-simplepost.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e10f96d1-a9fd-37e6-bd85-fb6c65c1570a">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-simplessl.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="16667c61-1c2f-3092-874c-cbb0666bf0d7">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-smtp-authzid.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="6582b315-6018-3dfa-9b7f-acc57561dc55">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-smtp-expn.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="5eccf78e-bf92-3b3f-bc12-bba1013df8c3">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-smtp-mail.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="a3971e40-390b-3a5a-8591-5ccc38de4e68">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-smtp-mime.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="75e4f980-8738-3b98-9690-3049e2c22bba">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-smtp-multi.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e0f33417-062e-3bde-b1f0-28686a018252">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-smtp-ssl.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="c212bb6f-9a8c-3265-9449-feac7771dc5b">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-smtp-tls.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="6064a6db-bcec-38bd-bd89-a89879267d75">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-smtp-vrfy.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="65ce3a3e-d621-32a3-8595-b060940af78d">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-sslbackend.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="fbe0ecc8-5105-306a-ad8d-0909d1c666f6">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-synctime.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e3e6c66a-4229-378e-9f70-7d2fe8986dcc">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-trailer.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="67ca1506-5d45-3b3c-92d5-e08f0b027954">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-unixsocket.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="18d4f339-c009-3ad2-bfa8-a89f874f0e35">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-url2file.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="103d1552-a05d-3720-b6a1-dcf1f4585ef6">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-urlapi.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="fdb876ce-fddd-30fe-a53c-7f2e29970145">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-websocket.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="16610936-8084-31f6-b494-b6a6506e371c">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-websocket-cb.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="61b0f748-4012-3b8c-add8-f5030969c265">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-example-websocket-updown.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="053047aa-bd84-30ec-a275-daa2d29d1bfc">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_static.vcxproj"/>
+	</Project>
+	<Project Path="docs/examples/curl-examples.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="34d03d8f-5a3b-36b9-9640-255cd3d77691">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-10-at-a-time.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-address-scope.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-altsvc.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-anyauthput.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-aws-sigv4.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-block_ip.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-cainfo-blob.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-certinfo.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-chkspeed.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-clientcert-blob.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-conditional.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-connect-to.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-cookie.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-cookie_interface.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-cookiejar.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-debug.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-default-scheme.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-doh.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-externalsocket.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-fileupload.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-ftp-delete.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-ftp-listonly.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-ftp-wildcard.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-ftpget.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-ftpgetinfo.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-ftpgetresp.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-ftpsget.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-ftpupload.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-ftpuploadfrommem.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-ftpuploadresume.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-getinfo.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-getinmemory.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-getredirect.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-getreferrer.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-headerapi.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-hsts-preload.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-http-options.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-http-post.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-http2-download.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-http2-pushinmemory.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-http2-serverpush.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-http2-upload.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-http3.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-http3-present.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-httpcustomheader.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-httpput.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-httpput-postfields.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-https.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-httpsig.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-imap-append.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-imap-authzid.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-imap-copy.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-imap-create.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-imap-delete.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-imap-examine.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-imap-fetch.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-imap-list.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-imap-lsub.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-imap-multi.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-imap-noop.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-imap-search.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-imap-ssl.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-imap-store.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-imap-tls.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-interface.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-ipv6.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-keepalive.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-limit-rate.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-localport.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-log_failed_transfers.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-maxconnects.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-multi-app.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-multi-debugcallback.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-multi-double.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-multi-formadd.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-multi-legacy.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-multi-post.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-multi-single.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-nagle.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-netrc.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-parseurl.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-path-as-is.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-persistent.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-pop3-authzid.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-pop3-dele.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-pop3-list.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-pop3-multi.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-pop3-noop.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-pop3-retr.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-pop3-ssl.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-pop3-stat.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-pop3-tls.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-pop3-top.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-pop3-uidl.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-post-callback.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-postinmemory.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-postit2.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-postit2-formadd.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-progressfunc.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-protofeats.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-range.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-resolve.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-rtsp-options.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-sendrecv.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-sepheaders.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-sftpget.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-sftpuploadresume.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-shared-connection-cache.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-simple.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-simplepost.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-simplessl.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-smtp-authzid.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-smtp-expn.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-smtp-mail.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-smtp-mime.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-smtp-multi.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-smtp-ssl.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-smtp-tls.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-smtp-vrfy.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-sslbackend.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-synctime.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-trailer.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-unixsocket.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-url2file.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-urlapi.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-websocket.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-websocket-cb.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-websocket-updown.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="docs/examples/curl-examples-build.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="3bfbf614-0ee8-3533-89d4-44911d619fa0">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-all.vcxproj"/>
+		<BuildDependency Project="docs/examples/curl-example-websocket-updown.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="curl_uninstall.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="53379538-fb20-3b49-8a65-033e90295fcb">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="lib/libcurl_object.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="14ada968-9389-38a2-afb9-46a902b7d01e">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="lib/libcurl_static.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="19028dea-43ff-3e6a-81c2-2fe856283973">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="lib/libcurl_object.vcxproj"/>
+	</Project>
+</Solution>

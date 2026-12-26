@@ -27,7 +27,7 @@ static bool IsRunningOnWine() noexcept
 }
 
 
-long __stdcall WindowProcess(
+LRESULT  __stdcall WindowProcess(
 	HWND window,
 	UINT message,
 	WPARAM wideParameter,

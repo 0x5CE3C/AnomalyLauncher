@@ -36,8 +36,13 @@ void CheckDirectPlayStatus();
 extern bool directPlayEnabled;
 extern bool directPlayChecked;
 
+extern std::atomic<bool> directPlayChecking;
+extern std::atomic<bool> directPlayEnabling;
+
 void InitAudioSystem();
 bool CheckBassDllExist();
 
 
 extern bool g_bBassAvailable;
+
+void ShutdownAudioSystem();
